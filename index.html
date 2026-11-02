@@ -145,6 +145,7 @@ details summary{cursor:pointer;font-weight:700}
    Esercizi: {q, o:[opzioni], a:indice}  oppure  {q, a:['risposta', 'alternativa']} (da scrivere). */
 const RULES = {
   'ps-form': {
+    s: 'third person -s in the present simple',
     t: 'Present simple: he / she / it + -s',
     ex: 'Use the present simple for routines, habits and facts. With I, you, we, they use the base verb. With he, she, it add -s (-es after -ch, -sh, -s, -x, -o; consonant + y becomes -ies). Have becomes has.',
     eg: ['I start work at 8.', 'She works in a warehouse.', 'The truck leaves at 6 every morning.'],
@@ -159,6 +160,7 @@ const RULES = {
     ]
   },
   'ps-q': {
+    s: 'questions and negatives with do and does',
     t: 'Present simple: questions and negatives (do / does)',
     ex: 'Questions: Do / Does + subject + base verb. Negatives: don\'t / doesn\'t + base verb. With does and doesn\'t the main verb has NO -s: the -s is already in "does".',
     eg: ['Do you work on Saturdays?', 'Does she drive to work?', 'He doesn\'t work on Sundays.'],
@@ -173,6 +175,7 @@ const RULES = {
     ]
   },
   'prep-time': {
+    s: 'at, on, in with time',
     t: 'Prepositions of time: at / on / in',
     ex: 'AT + a clock time (at 7, at noon, at night). ON + a day or a date (on Monday, on 5 May, on Friday morning). IN + a month, a year, a season or a part of the day (in May, in 2026, in the morning).',
     eg: ['I start at 7 o\'clock.', 'We have a meeting on Monday.', 'I go running in the evening.'],
@@ -185,6 +188,7 @@ const RULES = {
     ]
   },
   'art-a': {
+    s: 'using a or an',
     t: 'a / an',
     ex: 'Use A before a consonant SOUND and AN before a vowel SOUND. Listen to the sound, not the letter: an hour (h is silent), a university (it starts with a "y" sound).',
     eg: ['I need a report.', 'She sent an email.', 'It takes an hour.'],
@@ -197,6 +201,7 @@ const RULES = {
     ]
   },
   'adv-freq': {
+    s: 'the position of always, usually, never',
     t: 'Adverbs of frequency: position',
     ex: 'Always, usually, often, sometimes, rarely, never go BEFORE the main verb (I usually drive), but AFTER the verb "be" (He is never late). In questions they go after the subject (Do you often travel?).',
     eg: ['I usually have lunch at one.', 'She is always on time.', 'We rarely work on Saturdays.'],
@@ -210,6 +215,7 @@ const RULES = {
     ]
   },
   'pc-form': {
+    s: 'the present continuous',
     t: 'Present continuous: am / is / are + -ing',
     ex: 'Use the present continuous for actions happening now and for temporary situations (this week, this month, at the moment). Form: am / is / are + verb-ing. Do not forget the verb "be".',
     eg: ['I\'m working on a new report.', 'She is talking to a courier at the moment.', 'This week we are testing a new system.'],
@@ -223,6 +229,7 @@ const RULES = {
     ]
   },
   'art-the': {
+    s: 'using the or no article',
     t: 'the / no article',
     ex: 'Use NO article when you talk about things in general: plural nouns, uncountable nouns, sports, languages (I like football, Logistics is interesting, Life is hard). Use THE for something specific that we both know (The football match last night was great).',
     eg: ['I love music.', 'Coffee keeps me awake.', 'The coffee in our office is terrible.'],
@@ -235,6 +242,7 @@ const RULES = {
     ]
   },
   'stative': {
+    s: 'present simple or continuous',
     t: 'Simple or continuous? State verbs',
     ex: 'Use the present simple for habits and the present continuous for now. Some verbs describe states, not actions: know, want, need, like, love, prefer, mean, understand, believe, depend. We usually do NOT use them in the continuous.',
     eg: ['I usually drive, but today I\'m taking the train.', 'I know the answer.', 'I need more time.'],
@@ -248,6 +256,7 @@ const RULES = {
     ]
   },
   'prep-fixed': {
+    s: 'fixed prepositions like depend on',
     t: 'Fixed prepositions: depend on, interested in, good at…',
     ex: 'Some words always go with the same preposition. Learn them as one block: depend ON, interested IN, good AT, responsible FOR, wait FOR, listen TO.',
     eg: ['It depends on the courier.', 'I\'m interested in data analysis.', 'She is responsible for the orders.'],
@@ -583,6 +592,1194 @@ const PLACEMENT = [
 /* Ore guidate cumulative (Cambridge English, valori medi) */
 const LEVEL_H = { A0: 0, A1: 95, A2: 190, B1: 375, B2: 550, C1: 750 };
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+
+/* ===== Settimane 2–4 (programma del primo mese) ===== */
+Object.assign(RULES, {
+  'past-reg': {
+    s: 'the past simple with -ed',
+    t: 'Past simple: regular verbs (-ed)',
+    ex: 'Use the past simple for finished actions at a finished time (yesterday, last week, in 2020). Regular verbs add -ed. Spelling: stop → stopped, study → studied, arrive → arrived. Pronunciation: /t/ after p, k, s, sh, ch (worked), /d/ after most sounds (called), /ɪd/ after t and d (waited, needed).',
+    eg: ['I called the courier yesterday.', 'We waited for two hours.', 'She arrived late last Monday.'],
+    common: [['Yesterday I call the courier.', 'Yesterday I called the courier.'], ['He studyed English.', 'He studied English.'], ['We stoped the truck.', 'We stopped the truck.']],
+    pool: [
+      { q: 'Last week we ___ (deliver) 3,000 orders.', a: ['delivered'] },
+      { q: 'She ___ (study) Spanish at school.', a: ['studied'] },
+      { q: 'The truck ___ at the gate for an hour.', o: ['stop', 'stopped', 'stoped'], a: 1 },
+      { q: 'I ___ the report yesterday evening.', o: ['finish', 'finished', 'have finish'], a: 1 },
+      { q: 'They ___ (plan) the meeting on Friday.', a: ['planned'] }
+    ]
+  },
+  'past-irr': {
+    s: 'irregular verbs in the past',
+    t: 'Past simple: irregular verbs',
+    ex: 'Many common verbs are irregular in the past simple: go → went, get → got, make → made, take → took, say → said, find → found, come → came, have → had, see → saw, buy → bought. Learn them as pairs. The past form is the same for all persons.',
+    eg: ['I went to Milan last week.', 'We had a problem with the truck.', 'He took the wrong road.'],
+    common: [['I goed to work by bus.', 'I went to work by bus.'], ['She buyed a new car.', 'She bought a new car.'], ['We have a meeting yesterday.', 'We had a meeting yesterday.']],
+    pool: [
+      { q: 'We ___ (go) to the sea last weekend.', a: ['went'] },
+      { q: 'He ___ (take) the train to Florence.', a: ['took'] },
+      { q: 'I ___ the keys in my bag.', o: ['finded', 'found', 'find'], a: 1 },
+      { q: 'They ___ (make) a mistake with the address.', a: ['made'] },
+      { q: 'She ___ "thank you" and left.', o: ['said', 'sayed', 'says'], a: 0 },
+      { q: 'I ___ (get) home at eight.', a: ['got'] }
+    ]
+  },
+  'past-q': {
+    s: 'questions and negatives with did',
+    t: 'Past simple: questions and negatives (did)',
+    ex: 'Questions: Did + subject + base verb. Negatives: didn\'t + base verb. After did / didn\'t the verb goes back to the base form: no -ed, no irregular past.',
+    eg: ['Did you call the client?', 'I didn\'t see the email.', 'What did he say?'],
+    common: [['Did you went to the meeting?', 'Did you go to the meeting?'], ['I didn\'t saw him.', 'I didn\'t see him.'], ['Where you went yesterday?', 'Where did you go yesterday?']],
+    pool: [
+      { q: '___ you watch the match last night?', o: ['Do', 'Did', 'Were'], a: 1 },
+      { q: 'The courier didn\'t ___ on time.', o: ['arrived', 'arrive', 'arriving'], a: 1 },
+      { q: 'What ___ you do at the weekend?', o: ['did', 'do', 'were'], a: 0 },
+      { q: 'I ___ (not / understand) the question.', a: ['didn\'t understand', 'did not understand'] },
+      { q: 'Did she ___ the parcel?', o: ['received', 'receive', 'receives'], a: 1 }
+    ]
+  },
+  'past-cont': {
+    s: 'the past continuous with while and when',
+    t: 'Past continuous: was / were + -ing',
+    ex: 'Use the past continuous for an action in progress at a moment in the past, often interrupted by a short action in the past simple. Long action: was / were + -ing (often with "while"). Short action: past simple (often with "when").',
+    eg: ['I was driving when the phone rang.', 'While we were loading the truck, it started to rain.', 'At 8 p.m. I was playing football.'],
+    common: [['I was drive when he called.', 'I was driving when he called.'], ['When I was driving, the phone was ringing.', 'When I was driving, the phone rang.'], ['They was waiting outside.', 'They were waiting outside.']],
+    pool: [
+      { q: 'I ___ (drive) to work when the accident happened.', a: ['was driving'] },
+      { q: 'We were having lunch when the boss ___.', o: ['was calling', 'called', 'calls'], a: 1 },
+      { q: 'While she ___ the orders, the system crashed.', o: ['checked', 'was checking', 'is checking'], a: 1 },
+      { q: 'They ___ (wait) for the truck at 6 a.m.', a: ['were waiting'] },
+      { q: 'What ___ you doing at nine last night?', o: ['did', 'were', 'was'], a: 1 }
+    ]
+  },
+  'seq': {
+    s: 'linking words like first, then, because, although',
+    t: 'Telling a story: sequence and linking words',
+    ex: 'Use first, then, after that, finally to put events in order. Use and, but, so, because, although to connect ideas: so = result, because = reason, although = contrast inside one sentence.',
+    eg: ['First I checked the orders, then I called the courier.', 'The truck was late because of the traffic.', 'Although it was raining, we played the match.'],
+    common: [['Before I checked the orders, after I called.', 'First I checked the orders, then I called.'], ['I was tired, so that I went to bed.', 'I was tired, so I went to bed.'], ['Although it rained, but we played.', 'Although it rained, we played.']],
+    pool: [
+      { q: 'It was very late, ___ I took a taxi.', o: ['because', 'so', 'although'], a: 1 },
+      { q: 'We lost ___ we played well.', o: ['although', 'so', 'then'], a: 0 },
+      { q: 'The delivery was late ___ of a strike.', o: ['so', 'because', 'although'], a: 1 },
+      { q: '___ I opened the file, then I checked the numbers.', o: ['Finally', 'First', 'After'], a: 1 }
+    ]
+  },
+  'ago': {
+    s: 'ago and last',
+    t: 'ago / last + time',
+    ex: 'Use AGO after a period of time to say when something happened: two days ago, a year ago. Use LAST without "the" and without a preposition: last week, last Monday, last year. Never "before two days" or "the last week" for the past.',
+    eg: ['I started this job three years ago.', 'We met last Friday.', 'The parcel arrived two days ago.'],
+    common: [['Before two days', 'Two days ago'], ['The last week I was in Rome.', 'Last week I was in Rome.'], ['On last Monday', 'Last Monday']],
+    pool: [
+      { q: 'I moved here five years ___.', o: ['before', 'ago', 'last'], a: 1 },
+      { q: 'We played ___ Monday.', o: ['last', 'the last', 'on last'], a: 0 },
+      { q: 'She left the company a month ___.', o: ['ago', 'before', 'past'], a: 0 }
+    ]
+  },
+  'prep-transport': {
+    s: 'in the car and on the bus',
+    t: 'Transport: by / in / on',
+    ex: 'BY + transport with no article for how you travel: by car, by train, by bus. IN a car or a taxi (small vehicles). ON a bus, a train, a plane (big vehicles you can walk in). On foot = walking.',
+    eg: ['I go to work by car.', 'I was in the car when you called.', 'She reads on the train.'],
+    common: [['I go to work with the car.', 'I go to work by car.'], ['I was on the car.', 'I was in the car.'], ['I go by foot.', 'I go on foot.']],
+    pool: [
+      { q: 'I usually travel ___ train.', o: ['by', 'with', 'on'], a: 0 },
+      { q: 'I listen to podcasts ___ the car.', o: ['on', 'in', 'by'], a: 1 },
+      { q: 'We met ___ the bus.', o: ['in', 'on', 'by'], a: 1 }
+    ]
+  },
+  'arrive': {
+    s: 'arrive in and arrive at',
+    t: 'arrive in / arrive at',
+    ex: 'ARRIVE IN + a city or a country (arrive in Milan). ARRIVE AT + a building or a place (arrive at the warehouse, at the station). Never "arrive to". But: go TO, come TO, get TO.',
+    eg: ['The truck arrived at the warehouse at six.', 'We arrived in Rome late.', 'What time did you get to work?'],
+    common: [['We arrived to Milan.', 'We arrived in Milan.'], ['He arrived in the office.', 'He arrived at the office.'], ['I arrived to home.', 'I arrived home.']],
+    pool: [
+      { q: 'The parcel arrived ___ the depot this morning.', o: ['to', 'at', 'in'], a: 1 },
+      { q: 'They arrived ___ London at midnight.', o: ['in', 'at', 'to'], a: 0 },
+      { q: 'What time did you arrive ___?', o: ['to home', 'home', 'at home'], a: 1 }
+    ]
+  },
+  'pp-exp': {
+    s: 'the present perfect with ever and never',
+    t: 'Present perfect: experiences (ever / never)',
+    ex: 'Use have / has + past participle for life experiences when the time is not important: I have been to London. Ask with "Have you ever…?" and answer with "never" for no experience. If you say WHEN, use the past simple.',
+    eg: ['Have you ever worked abroad?', 'I have never seen snow in Prato.', 'She has visited New York twice.'],
+    common: [['Did you ever been to London?', 'Have you ever been to London?'], ['I have never went there.', 'I have never been there.'], ['He has visit Paris.', 'He has visited Paris.']],
+    pool: [
+      { q: 'Have you ever ___ (play) in a final?', a: ['played'] },
+      { q: 'I have never ___ sushi.', o: ['ate', 'eaten', 'eat'], a: 1 },
+      { q: '___ she ever driven a truck?', o: ['Did', 'Has', 'Have'], a: 1 },
+      { q: 'We have ___ (be) to Spain three times.', a: ['been'] },
+      { q: 'They have ___ a new warehouse manager.', o: ['found', 'find', 'founded'], a: 0 }
+    ]
+  },
+  'been-gone': {
+    s: 'been to and gone to',
+    t: 'been to / gone to',
+    ex: 'HAS BEEN TO = went and came back (it is an experience). HAS GONE TO = went and is still there now.',
+    eg: ['I have been to Paris twice.', 'Marco isn\'t here: he has gone to the bank.', 'Have you ever been to Scotland?'],
+    common: [['I have gone to London three times.', 'I have been to London three times.'], ['She has been to the bank, she\'s not here.', 'She has gone to the bank, she\'s not here.'], ['I have been in Paris last year.', 'I went to Paris last year.']],
+    pool: [
+      { q: 'Luca isn\'t in the office: he has ___ to Milan.', o: ['been', 'gone'], a: 1 },
+      { q: 'I have ___ to Germany for work many times.', o: ['been', 'gone'], a: 0 }
+    ]
+  },
+  'pp-vs-ps': {
+    s: 'present perfect or past simple',
+    t: 'Present perfect or past simple?',
+    ex: 'Past simple = finished time, or when you say WHEN (yesterday, in 2019, last week, ago). Present perfect = no time said, or a period that is not finished (today, this week, so far, in my life). Italians often use the present perfect like the "passato prossimo": in English, with a past time you need the past simple.',
+    eg: ['I worked at Eurofresh from 2018 to 2021.', 'I have worked in logistics for many years.', 'This week we have shipped 4,000 orders.'],
+    common: [['I have seen him yesterday.', 'I saw him yesterday.'], ['I have started this job in 2023.', 'I started this job in 2023.'], ['Did you finish the report? (this week, still open)', 'Have you finished the report?']],
+    pool: [
+      { q: 'I ___ him at the match last Monday.', o: ['have seen', 'saw'], a: 1 },
+      { q: 'So far this month we ___ no complaints.', o: ['had', 'have had'], a: 1 },
+      { q: 'She ___ the company in 2021.', o: ['has joined', 'joined'], a: 1 },
+      { q: 'I ___ three coffees today.', o: ['drank', 'have drunk'], a: 1 },
+      { q: 'When ___ you start working here?', o: ['did', 'have'], a: 0 }
+    ]
+  },
+  'for-since': {
+    s: 'for and since',
+    t: 'for / since with the present perfect',
+    ex: 'Use the present perfect (not the present simple) for something that started in the past and continues now. FOR + a period (for three years, for a long time). SINCE + a starting point (since 2021, since March, since I was a child). Question: How long have you…?',
+    eg: ['I have lived in Pistoia since I was born.', 'I have worked here for three years.', 'How long have you known him?'],
+    common: [['I work here since three years.', 'I have worked here for three years.'], ['I am here since 2021.', 'I have been here since 2021.'], ['How long do you work here?', 'How long have you worked here?']],
+    pool: [
+      { q: 'I have played football ___ I was six.', o: ['for', 'since', 'from'], a: 1 },
+      { q: 'We have used this courier ___ two years.', o: ['for', 'since', 'from'], a: 0 },
+      { q: 'How long ___ you lived in Pistoia?', o: ['do', 'have', 'are'], a: 1 },
+      { q: 'She ___ (know) him since school.', a: ['has known', '\'s known'] }
+    ]
+  },
+  'just-yet': {
+    s: 'just, already and yet',
+    t: 'just / already / yet',
+    ex: 'JUST = a very short time ago (I\'ve just finished). ALREADY = sooner than expected (I\'ve already sent it). YET = in questions and negatives, at the end (Have you sent it yet? I haven\'t sent it yet). In British English they go with the present perfect.',
+    eg: ['I\'ve just sent you the file.', 'We\'ve already loaded the truck.', 'The parcel hasn\'t arrived yet.'],
+    common: [['I just have finished.', 'I have just finished.'], ['I haven\'t yet finished.', 'I haven\'t finished yet.'], ['Did you already send it?', 'Have you already sent it?']],
+    pool: [
+      { q: 'The client hasn\'t paid ___.', o: ['already', 'yet', 'just'], a: 1 },
+      { q: 'I\'ve ___ arrived, give me a minute.', o: ['just', 'yet', 'still'], a: 0 },
+      { q: 'Choose the correct sentence.', o: ['I have already checked the orders.', 'I already have checked yet the orders.', 'I have checked already yet the orders.'], a: 0 },
+      { q: 'Have you finished the report ___?', o: ['already', 'yet', 'just'], a: 1 }
+    ]
+  },
+  'ppc': {
+    s: 'the present perfect continuous',
+    t: 'Present perfect continuous: have been + -ing',
+    ex: 'Use have / has been + -ing for an activity that started in the past and is still going on, especially with how long, for and since. With state verbs (know, like, have = possess) use the normal present perfect.',
+    eg: ['I have been working on this report all morning.', 'She has been studying English since March.', 'How long have you been waiting?'],
+    common: [['I am waiting since an hour.', 'I have been waiting for an hour.'], ['I have been knowing him for years.', 'I have known him for years.'], ['He has been work here since May.', 'He has been working here since May.']],
+    pool: [
+      { q: 'I ___ (study) English since March.', a: ['have been studying', '\'ve been studying'] },
+      { q: 'How long have you been ___ here?', o: ['work', 'worked', 'working'], a: 2 },
+      { q: 'We ___ each other for ten years.', o: ['have known', 'have been knowing'], a: 0 },
+      { q: 'She is tired because she ___ all day.', o: ['has been driving', 'drives', 'is drive'], a: 0 }
+    ]
+  },
+  'prep-work': {
+    s: 'at work, at home, in the office',
+    t: 'at work / at home / in the office',
+    ex: 'Say AT work, AT home, AT school (no article). Say IN the office, IN the warehouse when you mean inside the building. Go TO work, but go home (no "to").',
+    eg: ['I\'m at work until five.', 'She is in the warehouse.', 'I go home at six.'],
+    common: [['I am in work.', 'I am at work.'], ['I go to home.', 'I go home.'], ['I stay at the home on Sunday.', 'I stay at home on Sunday.']],
+    pool: [
+      { q: 'I can\'t talk now, I\'m ___ work.', o: ['in', 'at', 'on'], a: 1 },
+      { q: 'What time do you go ___?', o: ['to home', 'home', 'at home'], a: 1 },
+      { q: 'The pallets are ___ the warehouse.', o: ['at', 'in', 'on'], a: 1 }
+    ]
+  },
+  'going-to': {
+    s: 'going to for plans',
+    t: 'Future: going to (plans and intentions)',
+    ex: 'Use am / is / are going to + base verb for plans you have already decided and for predictions based on what you can see now (Look at the sky: it\'s going to rain).',
+    eg: ['I\'m going to change my shoes before the match.', 'We are going to open a new warehouse next year.', 'Look at that truck: it\'s going to hit the gate!'],
+    common: [['I going to call him.', 'I\'m going to call him.'], ['She is going to calls you.', 'She is going to call you.'], ['I am going to the gym tomorrow train.', 'I am going to train at the gym tomorrow.']],
+    pool: [
+      { q: 'Next year I ___ (take) an English exam.', a: ['am going to take', '\'m going to take'] },
+      { q: 'They are going ___ a new courier.', o: ['try', 'to try', 'trying'], a: 1 },
+      { q: 'Look at those clouds! It ___ rain.', o: ['will', 'is going to', 'goes to'], a: 1 },
+      { q: 'What ___ you going to do this weekend?', o: ['do', 'are', 'will'], a: 1 }
+    ]
+  },
+  'pc-future': {
+    s: 'the present continuous for arrangements',
+    t: 'Future: present continuous for arrangements',
+    ex: 'Use the present continuous for fixed future arrangements with other people, usually with a time or date (a meeting, an appointment, a match). It sounds natural for your agenda: I\'m meeting the supplier on Tuesday.',
+    eg: ['I\'m meeting the supplier on Tuesday at 10.', 'We\'re playing against Prato on Monday evening.', 'She\'s flying to Madrid tomorrow.'],
+    common: [['Tomorrow I meet the client.', 'Tomorrow I\'m meeting the client.'], ['I will see the doctor at 5 (it is booked).', 'I\'m seeing the doctor at 5.'], ['We are play on Monday.', 'We are playing on Monday.']],
+    pool: [
+      { q: 'I ___ (meet) the new manager on Thursday.', a: ['am meeting', '\'m meeting'] },
+      { q: 'We ___ against Pistoia next Monday.', o: ['play', 'are playing', 'played'], a: 1 },
+      { q: 'What are you ___ tomorrow evening?', o: ['do', 'doing', 'did'], a: 1 }
+    ]
+  },
+  'will': {
+    s: 'will for decisions and offers',
+    t: 'Future: will (decisions, promises, offers)',
+    ex: 'Use will + base verb for decisions you make at the moment of speaking, for offers and promises, and for general predictions (I think…). Negative: won\'t. Never "will to".',
+    eg: ['The phone is ringing: I\'ll answer it.', 'I\'ll send you the file in five minutes.', 'I think we\'ll win on Monday.'],
+    common: [['I will to call you.', 'I will call you.'], ['I call you tomorrow, I promise.', 'I\'ll call you tomorrow, I promise.'], ['I don\'t will be late.', 'I won\'t be late.']],
+    pool: [
+      { q: 'Don\'t worry, I ___ (check) the order now.', a: ['will check', '\'ll check'] },
+      { q: 'I promise I ___ be late again.', o: ['don\'t', 'won\'t', 'not will'], a: 1 },
+      { q: 'It\'s cold in here. — I ___ close the window.', o: ['\'ll', '\'m going to', 'am'], a: 0 },
+      { q: 'Choose the correct sentence.', o: ['I will to send it.', 'I will send it.', 'I will sending it.'], a: 1 }
+    ]
+  },
+  'will-going': {
+    s: 'will or going to',
+    t: 'will or going to?',
+    ex: 'GOING TO = already decided before speaking, or a prediction with evidence now. WILL = decided now, offers, promises, opinions about the future (I think, probably). Both are often possible for predictions; going to is stronger when you can see the evidence.',
+    eg: ['I\'ve decided: I\'m going to ask for a transfer.', 'Wait, I\'ll help you with those boxes.', 'The shipment will probably arrive on Friday.'],
+    common: [['I\'ll visit my parents this weekend (planned weeks ago).', 'I\'m going to visit my parents this weekend.'], ['I\'m going to help you! (offer now)', 'I\'ll help you!'], ['It will rain, look at the sky!', 'It\'s going to rain, look at the sky!']],
+    pool: [
+      { q: 'We\'ve booked the tickets: we ___ visit London in May.', o: ['will', 'are going to'], a: 1 },
+      { q: 'You look tired. I ___ make you a coffee.', o: ['\'ll', '\'m going to'], a: 0 },
+      { q: 'I think the courier ___ be late again.', o: ['will', 'is'], a: 0 },
+      { q: 'Look out! That box ___ fall!', o: ['will', 'is going to'], a: 1 }
+    ]
+  },
+  'first-cond': {
+    s: 'if sentences with will',
+    t: 'First conditional: If + present, will',
+    ex: 'Use the first conditional for real possible situations in the future. If + present simple, will + base verb. Same rule after when, as soon as, unless (= if not): NEVER will after if or when.',
+    eg: ['If the truck arrives late, we\'ll call the client.', 'I\'ll send you the report as soon as I finish it.', 'We won\'t win unless we defend better.'],
+    common: [['If it will rain, we stay home.', 'If it rains, we\'ll stay home.'], ['When I will finish, I call you.', 'When I finish, I\'ll call you.'], ['If you don\'t hurry, you miss the bus.', 'If you don\'t hurry, you\'ll miss the bus.']],
+    pool: [
+      { q: 'If the courier ___ late, we\'ll lose the client.', o: ['will be', 'is', 'was'], a: 1 },
+      { q: 'I\'ll call you when I ___ home.', o: ['will get', 'get', 'got'], a: 1 },
+      { q: 'If you train more, you ___ (play) better.', a: ['will play', '\'ll play'] },
+      { q: 'We won\'t finish ___ we start now.', o: ['if', 'unless', 'when'], a: 1 }
+    ]
+  },
+  'time-future': {
+    s: 'next week and in two weeks',
+    t: 'Future time: next / in + period',
+    ex: 'NEXT without "the" and without a preposition: next week, next Monday, next year. IN + a period = after that time from now: in two weeks, in ten minutes. Not "after two weeks" for the future from now.',
+    eg: ['The new shelves arrive next week.', 'I\'ll call you back in ten minutes.', 'We play again in two weeks.'],
+    common: [['The next week I go to Rome.', 'Next week I\'m going to Rome.'], ['After two weeks I start the new job.', 'In two weeks I start the new job.'], ['On next Monday', 'Next Monday']],
+    pool: [
+      { q: 'The meeting is ___ Tuesday.', o: ['next', 'the next', 'on next'], a: 0 },
+      { q: 'I\'ll be ready ___ five minutes.', o: ['after', 'in', 'between'], a: 1 }
+    ]
+  },
+  'by-until': {
+    s: 'by and until',
+    t: 'by / until',
+    ex: 'BY + time = no later than (a deadline): Send it by Friday. UNTIL + time = all the time up to that moment (an action that continues): I work until five.',
+    eg: ['Please confirm by 3 p.m.', 'The warehouse is open until 6.', 'We need the pallets by Monday morning.'],
+    common: [['Send it until Friday.', 'Send it by Friday.'], ['I work by five.', 'I work until five.'], ['Finish it within Friday.', 'Finish it by Friday.']],
+    pool: [
+      { q: 'The order must arrive ___ Thursday.', o: ['by', 'until'], a: 0 },
+      { q: 'I stayed in the office ___ 8 p.m.', o: ['by', 'until'], a: 1 }
+    ]
+  },
+  'look-forward': {
+    s: 'look forward to + -ing',
+    t: 'look forward to + -ing',
+    ex: 'In "look forward to", TO is a preposition, so the verb after it takes -ing: I look forward to hearing from you. Common in emails. Other examples: be used to doing, object to doing.',
+    eg: ['I look forward to hearing from you.', 'We are looking forward to meeting you.', 'I\'m looking forward to the match.'],
+    common: [['I look forward to hear from you.', 'I look forward to hearing from you.'], ['I look forward for meeting you.', 'I look forward to meeting you.'], ['I look forward to see you.', 'I look forward to seeing you.']],
+    pool: [
+      { q: 'We look forward to ___ your reply.', o: ['receive', 'receiving', 'received'], a: 1 },
+      { q: 'I\'m looking forward ___ the holidays.', o: ['for', 'to', 'at'], a: 1 }
+    ]
+  }
+});
+
+LESSONS.push(
+  /* ---------- Settimana 2: il passato ---------- */
+  {
+    id: 'w2d1', w: 2, d: 1, title: 'What did you do?', goal: 'Raccontare il weekend con il past simple regolare',
+    rule: 'past-reg', extra: 'ago',
+    items: [
+      { q: 'Yesterday I ___ (work) until seven.', a: ['worked'] },
+      { q: 'We ___ the client on Monday.', o: ['call', 'called', 'calling'], a: 1 },
+      { q: 'She ___ (stop) at the petrol station.', a: ['stopped'] },
+      { q: 'They ___ (try) a new route last week.', a: ['tried'] },
+      { q: 'Which verb ends with the /ɪd/ sound?', o: ['worked', 'waited', 'played'], a: 1 },
+      { q: 'I ___ football with my friends on Saturday.', o: ['play', 'played', 'have play'], a: 1 }
+    ],
+    extraItems: [
+      { q: 'I started this job four years ___.', o: ['ago', 'before', 'last'], a: 0 },
+      { q: 'We went to the cinema ___ Saturday.', o: ['last', 'the last', 'on last'], a: 0 }
+    ],
+    cards: [
+      { en: 'to arrive', it: 'arrivare', ex: ['The truck arrived at six.', 'When did you arrive?'] },
+      { en: 'to deliver', it: 'consegnare', ex: ['They delivered the parcel yesterday.', 'We delivered 2,000 orders last week.'] },
+      { en: 'to stay', it: 'restare', ex: ['I stayed at home on Sunday.', 'We stayed in a small hotel.'] },
+      { en: 'to visit', it: 'visitare, andare a trovare', ex: ['I visited my parents at the weekend.', 'We visited the new warehouse.'] },
+      { en: 'to relax', it: 'rilassarsi', ex: ['I relaxed on the sofa.', 'Did you relax at the weekend?'] },
+      { en: 'ago', it: 'fa (tempo)', ex: ['I started three years ago.', 'The parcel left two days ago.'] }
+    ],
+    listen: {
+      title: 'Monday morning',
+      text: 'Paolo: Hi Sara, how was your weekend? Sara: Great, thanks. On Saturday I visited my sister in Lucca. We walked on the walls and we stayed there for dinner. Paolo: Nice. I stayed at home on Saturday, I was tired. On Sunday I played football with my friends and we watched the match in the evening. Sara: Who won? Paolo: We did, three to two! I scored one goal.',
+      qs: [
+        { q: 'Who did Sara visit?', o: ['Her mother', 'Her sister', 'A friend'], a: 1 },
+        { q: 'Where did she go?', o: ['Lucca', 'Pisa', 'Florence'], a: 0 },
+        { q: 'What did Paolo do on Saturday?', o: ['He played football', 'He stayed at home', 'He worked'], a: 1 },
+        { q: 'What was the score?', o: ['2–1', '3–2', '1–1'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'What did you do last weekend?', target: 'past-reg',
+      qs: ['What did you do last Saturday?', 'Did you play or watch any football?', 'Did you visit anyone?', 'What time did you start work this morning?'],
+      model: 'Last Saturday I stayed at home in the morning and in the afternoon I visited my friends. On Sunday I watched the match on TV. This morning I started work at eight.'
+    },
+    quiz: [
+      { r: 'past-reg', q: 'Last week we ___ a new driver.', o: ['hire', 'hired', 'hiring'], a: 1 },
+      { r: 'past-reg', q: 'She ___ (plan) everything perfectly.', a: ['planned'] },
+      { r: 'ago', q: 'I bought this car two years ___.', o: ['ago', 'before', 'last'], a: 0 },
+      { r: 'vocab', q: 'I ___ my parents at the weekend.', o: ['visited', 'delivered', 'arrived'], a: 0 }
+    ]
+  },
+  {
+    id: 'w2d2', w: 2, d: 2, title: 'Irregular verbs', goal: 'Usare i 20 verbi irregolari più comuni',
+    rule: 'past-irr', extra: 'prep-transport',
+    items: [
+      { q: 'I ___ (go) to Florence by train.', a: ['went'] },
+      { q: 'We ___ (have) a long meeting yesterday.', a: ['had'] },
+      { q: 'He ___ the wrong parcel.', o: ['taked', 'took', 'take'], a: 1 },
+      { q: 'I ___ (see) your email this morning.', a: ['saw'] },
+      { q: 'She ___ a new phone last month.', o: ['buyed', 'bought', 'brought'], a: 1 },
+      { q: 'They ___ (come) back at midnight.', a: ['came'] }
+    ],
+    extraItems: [
+      { q: 'I go to work ___ car.', o: ['with the', 'by', 'in'], a: 1 },
+      { q: 'I was ___ the bus when you called.', o: ['in', 'on', 'by'], a: 1 }
+    ],
+    cards: [
+      { en: 'went', it: 'andai / sono andato (go)', ex: ['I went to the gym after work.', 'We went to Rome last year.'] },
+      { en: 'got', it: 'ricevetti, arrivai (get)', ex: ['I got your message.', 'We got home late.'] },
+      { en: 'took', it: 'presi, ci volle (take)', ex: ['It took two hours.', 'She took the train.'] },
+      { en: 'made', it: 'feci (make)', ex: ['I made a mistake.', 'We made a plan.'] },
+      { en: 'found', it: 'trovai (find)', ex: ['I found the problem.', 'They found a new supplier.'] },
+      { en: 'said', it: 'dissi (say)', ex: ['He said yes.', 'What did she say?'] }
+    ],
+    listen: {
+      title: 'A short news story',
+      text: 'Yesterday morning a truck with two thousand books had a problem on the motorway near Florence. The driver saw smoke from the engine, so he stopped and called for help. A mechanic came after forty minutes and found the problem. The truck got to the warehouse three hours late, but nobody was hurt and the books arrived in perfect condition.',
+      qs: [
+        { q: 'What was the truck carrying?', o: ['Food', 'Books', 'Furniture'], a: 1 },
+        { q: 'What did the driver see?', o: ['An accident', 'Smoke', 'The police'], a: 1 },
+        { q: 'How long did the mechanic take to arrive?', o: ['Forty minutes', 'Three hours', 'Ten minutes'], a: 0 },
+        { q: 'How late was the truck?', o: ['One hour', 'Three hours', 'One day'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Tell me about your last football match.', target: 'past-irr',
+      qs: ['When did you play your last match?', 'How did you get there?', 'What happened in the match?', 'What did you do after the match?'],
+      model: 'I played last Monday evening. I went there by car with a teammate. We won two to one and I made an assist. After the match we had a pizza together and I got home at midnight.'
+    },
+    quiz: [
+      { r: 'past-irr', q: 'We ___ a lot of money on the trip.', o: ['spended', 'spent', 'spend'], a: 1 },
+      { r: 'past-irr', q: 'He ___ (tell) me the truth.', a: ['told'] },
+      { r: 'prep-transport', q: 'We travelled ___ plane.', o: ['by', 'with', 'in'], a: 0 },
+      { r: 'vocab', q: 'It ___ two hours to get there.', o: ['took', 'made', 'said'], a: 0 }
+    ]
+  },
+  {
+    id: 'w2d3', w: 2, d: 3, title: 'What went wrong?', goal: 'Domande e negazioni con did; spiegare un problema',
+    rule: 'past-q',
+    items: [
+      { q: '___ the driver call you?', o: ['Did', 'Does', 'Was'], a: 0 },
+      { q: 'The parcel ___ (not / arrive) on time.', a: ['didn\'t arrive', 'did not arrive'] },
+      { q: 'Why did you ___ the meeting?', o: ['missed', 'miss', 'missing'], a: 1 },
+      { q: 'Put the words in order: "you / did / the / receive / invoice"', a: ['did you receive the invoice', 'did you receive the invoice?'] },
+      { q: 'I didn\'t ___ his name.', o: ['heard', 'hear', 'hears'], a: 1 },
+      { q: 'Where ___ the problem start?', o: ['did', 'was', 'does'], a: 0 }
+    ],
+    cards: [
+      { en: 'to miss', it: 'perdere (un treno, una riunione)', ex: ['I missed the train.', 'Did you miss the meeting?'] },
+      { en: 'to lose', it: 'perdere (un oggetto, una partita)', ex: ['They lost the parcel.', 'We lost the match.'] },
+      { en: 'to break', it: 'rompere', ex: ['The scanner broke yesterday.', 'Who broke the printer?'] },
+      { en: 'to forget', it: 'dimenticare', ex: ['I forgot the password.', 'Don\'t forget the documents.'] },
+      { en: 'damaged', it: 'danneggiato', ex: ['Two boxes arrived damaged.', 'Is the parcel damaged?'] },
+      { en: 'complaint', it: 'reclamo', ex: ['We received a complaint.', 'The client made a complaint.'] }
+    ],
+    listen: {
+      title: 'A client complains',
+      text: 'Client: Good morning, I\'m calling about order 4521. It didn\'t arrive yesterday. Operator: I\'m sorry. Did you receive an email from the courier? Client: No, I didn\'t. And I waited at home all day. Operator: Let me check. The driver tried to deliver at 11, but he didn\'t find anyone. Client: That\'s strange, I didn\'t go out! Operator: I see. I\'ll book a new delivery for tomorrow morning.',
+      qs: [
+        { q: 'What is the order number?', o: ['4521', '4251', '5421'], a: 0 },
+        { q: 'Did the client receive an email?', o: ['Yes, she did', 'No, she didn\'t', 'She doesn\'t remember'], a: 1 },
+        { q: 'What time did the driver try to deliver?', o: ['At 9', 'At 11', 'At 3'], a: 1 },
+        { q: 'When is the new delivery?', o: ['This afternoon', 'Tomorrow morning', 'Next week'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Explain a problem with a delivery.', target: 'past-q',
+      qs: ['Tell me about a problem you had at work.', 'What did the client say?', 'What didn\'t work?', 'How did you solve it?'],
+      model: 'Last month a shipment didn\'t arrive on time because the courier lost two pallets. The client called me and asked for an explanation. I didn\'t know where the pallets were, so I contacted the depot. They found them the next day and we delivered them.'
+    },
+    translate: {
+      title: 'Un problema con una consegna',
+      it: 'Martedì scorso un cliente di Milano mi ha chiamato perché il suo ordine non era arrivato. Ho controllato il sistema e ho visto che il corriere aveva perso un collo. Ho chiamato subito il deposito, ma nessuno ha risposto. Il giorno dopo hanno trovato il pacco e lo hanno consegnato nel pomeriggio. Il cliente non era contento, però ha capito il problema.',
+      model: 'Last Tuesday a client from Milan called me because his order didn\'t arrive. I checked the system and I saw that the courier lost a parcel. I called the depot immediately, but nobody answered. The next day they found the parcel and they delivered it in the afternoon. The client wasn\'t happy, but he understood the problem.',
+      keys: [
+        { re: 'last tuesday', en: 'last Tuesday', it: 'martedì scorso', note: '"last" senza preposizione e senza "the".' },
+        { re: 'called me', en: 'called me', it: 'mi ha chiamato', note: 'Tempo passato e finito: past simple, non "has called".' },
+        { re: '(didn\'t|did not|hadn\'t|had not) arriv', en: 'didn\'t arrive', it: 'non era arrivato', note: 'Negativa al passato: didn\'t + verbo base.' },
+        { re: 'checked', en: 'I checked', it: 'ho controllato', note: 'Verbo regolare: -ed.' },
+        { re: '\\b(saw|noticed)\\b', en: 'I saw', it: 'ho visto', note: 'see → saw (irregolare).' },
+        { re: '\\blost\\b', en: 'lost', it: 'aveva perso', note: 'lose → lost.' },
+        { re: 'nobody answered|no one answered|nobody replied', en: 'nobody answered', it: 'nessuno ha risposto', note: '"nobody" + verbo positivo, mai doppia negazione.' },
+        { re: 'the next day|the day after', en: 'the next day', it: 'il giorno dopo', note: 'Nel racconto al passato: the next day.' },
+        { re: '\\bfound\\b', en: 'they found', it: 'hanno trovato', note: 'find → found.' },
+        { re: 'understood', en: 'he understood', it: 'ha capito', note: 'understand → understood.' }
+      ],
+      qs: [
+        { q: 'Where was the client from?', o: ['Rome', 'Milan', 'Turin'], a: 1 },
+        { q: 'What did the courier lose?', o: ['A truck', 'A parcel', 'The invoice'], a: 1 },
+        { q: 'When did they deliver the parcel?', o: ['The same day', 'The next afternoon', 'After a week'], a: 1 }
+      ]
+    }
+  },
+  {
+    id: 'w2d4', w: 2, d: 4, title: 'I was driving when…', goal: 'Past continuous e past simple insieme',
+    rule: 'past-cont', extra: 'arrive',
+    items: [
+      { q: 'I ___ (drive) to work when you called.', a: ['was driving'] },
+      { q: 'While we were playing, it ___ to rain.', o: ['was starting', 'started', 'starts'], a: 1 },
+      { q: 'At 10 p.m. they ___ (watch) the match.', a: ['were watching'] },
+      { q: 'What ___ you doing when the alarm rang?', o: ['did', 'were', 'was'], a: 1 },
+      { q: 'She ___ when the truck arrived.', o: ['was sleeping', 'slept', 'sleeps'], a: 0 },
+      { q: 'I fell while I ___ (run).', a: ['was running'] }
+    ],
+    extraItems: [
+      { q: 'We arrived ___ the stadium at seven.', o: ['to', 'at', 'in'], a: 1 },
+      { q: 'The flight arrived ___ Madrid late.', o: ['in', 'at', 'to'], a: 0 }
+    ],
+    cards: [
+      { en: 'suddenly', it: 'all\'improvviso', ex: ['Suddenly the lights went off.', 'Suddenly it started to rain.'] },
+      { en: 'while', it: 'mentre', ex: ['While I was driving, I listened to music.', 'He called while I was out.'] },
+      { en: 'to happen', it: 'succedere', ex: ['What happened?', 'It happened last night.'] },
+      { en: 'to ring', it: 'squillare', ex: ['The phone rang at midnight.', 'My phone was ringing.'] },
+      { en: 'to fall', it: 'cadere', ex: ['I fell and hurt my knee.', 'A box fell from the shelf.'] },
+      { en: 'meanwhile', it: 'nel frattempo', ex: ['Meanwhile, the client was waiting.', 'Meanwhile I prepared the documents.'] }
+    ],
+    listen: {
+      title: 'A small accident',
+      text: 'It was a quiet Wednesday afternoon. I was checking the orders on my computer and my colleague Luca was driving a forklift in the warehouse. Suddenly I heard a loud noise. A pallet fell from the top shelf while Luca was moving it. Luckily he wasn\'t hurt. We cleaned everything and in the evening we wrote a short report for the manager.',
+      qs: [
+        { q: 'What was the speaker doing?', o: ['Driving a forklift', 'Checking orders', 'Talking to a client'], a: 1 },
+        { q: 'What fell?', o: ['A pallet', 'A computer', 'A box of books'], a: 0 },
+        { q: 'Was Luca hurt?', o: ['Yes, badly', 'Yes, a little', 'No'], a: 2 },
+        { q: 'What did they do in the evening?', o: ['They went home', 'They wrote a report', 'They called a doctor'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Tell me about something that happened while you were doing something else.', target: 'past-cont',
+      qs: ['What were you doing yesterday at 8 p.m.?', 'Tell me about a time something surprised you while you were working.', 'What happened while you were driving recently?', 'Where were you living five years ago?'],
+      model: 'Yesterday at 8 p.m. I was having dinner with my girlfriend. Last week, while I was checking the shipments, the system suddenly crashed. While I was driving home, I listened to an English podcast.'
+    },
+    quiz: [
+      { r: 'past-cont', q: 'They ___ football when it started to snow.', o: ['played', 'were playing', 'are playing'], a: 1 },
+      { r: 'past-cont', q: 'When she called, I ___ a shower.', o: ['was having', 'had', 'have'], a: 0 },
+      { r: 'arrive', q: 'We arrived ___ the hotel at night.', o: ['to', 'at', 'in'], a: 1 },
+      { r: 'vocab', q: '___ the lights went off.', o: ['Suddenly', 'Meanwhile', 'While'], a: 0 }
+    ]
+  },
+  {
+    id: 'w2d5', w: 2, d: 5, title: 'Telling a story', goal: 'Raccontare in ordine con first, then, because, although',
+    rule: 'seq',
+    items: [
+      { q: '___ I parked the car, then I went to the office.', o: ['First', 'Finally', 'After'], a: 0 },
+      { q: 'I was hungry, ___ I had a sandwich.', o: ['because', 'so', 'although'], a: 1 },
+      { q: 'We played well ___ we lost.', o: ['so', 'but', 'because'], a: 1 },
+      { q: 'I stayed at home ___ I was ill.', o: ['so', 'because', 'although'], a: 1 },
+      { q: '___ it was late, he finished the report.', o: ['Although', 'Because', 'So'], a: 0 },
+      { q: 'After that we had dinner and ___ we went to bed.', o: ['first', 'finally', 'although'], a: 1 }
+    ],
+    cards: [
+      { en: 'first', it: 'prima, per prima cosa', ex: ['First, check the address.', 'First I called the client.'] },
+      { en: 'then', it: 'poi', ex: ['Then I sent the email.', 'We ate and then we left.'] },
+      { en: 'after that', it: 'dopo di che', ex: ['After that we went home.', 'After that, nothing happened.'] },
+      { en: 'finally', it: 'infine', ex: ['Finally the truck arrived.', 'Finally we won.'] },
+      { en: 'although', it: 'anche se, sebbene', ex: ['Although it was cold, we played.', 'I went to work although I was tired.'] },
+      { en: 'so', it: 'quindi', ex: ['It was late, so I took a taxi.', 'I was tired, so I went to bed.'] }
+    ],
+    listen: {
+      title: 'A difficult day',
+      text: 'Last Thursday was a difficult day. First, my alarm didn\'t ring, so I woke up late. Then I got stuck in traffic because there was an accident near Prato. When I finally arrived at work, the system was down. After that, a client called to complain. Although the day started badly, it finished well: in the evening we won our match five to one.',
+      qs: [
+        { q: 'Why did he wake up late?', o: ['He was ill', 'The alarm didn\'t ring', 'He went to bed late'], a: 1 },
+        { q: 'Why was there traffic?', o: ['An accident', 'Roadworks', 'Snow'], a: 0 },
+        { q: 'What happened after that?', o: ['A client complained', 'He went home', 'His boss called'], a: 0 },
+        { q: 'How did the day end?', o: ['Badly', 'They won 5–1', 'They lost the match'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Tell me about a difficult day, step by step.', target: 'seq',
+      qs: ['Tell me about a difficult day you had recently. What happened first?', 'And then?', 'Why was it difficult?', 'How did it finish?'],
+      model: 'Last Monday was a difficult day. First, I had a problem with a courier, so I spent the morning on the phone. Then I worked late because the report wasn\'t ready. Although I was tired, I played the match in the evening. Finally I got home at midnight.'
+    },
+    quiz: [
+      { r: 'seq', q: 'The road was closed, ___ we took another way.', o: ['so', 'because', 'although'], a: 0 },
+      { r: 'seq', q: '___ he was tired, he trained.', o: ['Although', 'So', 'Then'], a: 0 },
+      { r: 'past-irr', q: 'We ___ home at eleven.', o: ['getted', 'got', 'get'], a: 1 },
+      { r: 'vocab', q: '___ the parcel arrived, after three days.', o: ['Finally', 'First', 'Although'], a: 0 }
+    ]
+  },
+  {
+    id: 'w2d6', w: 2, d: 6, title: 'Review: the past', goal: 'Ripasso misto della settimana 2', review: true,
+    rule: 'past-reg',
+    items: [
+      { r: 'past-reg', q: 'Yesterday I ___ (help) a new colleague.', a: ['helped'] },
+      { r: 'past-irr', q: 'We ___ (leave) the office at six.', a: ['left'] },
+      { r: 'past-q', q: 'Did you ___ the email?', o: ['read', 'readed', 'reading'], a: 0 },
+      { r: 'past-cont', q: 'I ___ dinner when he arrived.', o: ['had', 'was having', 'have'], a: 1 },
+      { r: 'seq', q: 'I missed the bus, ___ I was late.', o: ['so', 'because', 'although'], a: 0 },
+      { r: 'ago', q: 'We met ten years ___.', o: ['ago', 'before', 'last'], a: 0 }
+    ],
+    cards: [
+      { en: 'to score', it: 'segnare', ex: ['I scored a goal.', 'Who scored?'] },
+      { en: 'to win / won', it: 'vincere / vinto', ex: ['We won 2–1.', 'Did you win?'] },
+      { en: 'to lose / lost', it: 'perdere / perso', ex: ['We lost the final.', 'They lost 3–0.'] },
+      { en: 'draw', it: 'pareggio', ex: ['It was a draw.', 'We drew 1–1.'] },
+      { en: 'teammate', it: 'compagno di squadra', ex: ['My teammate passed me the ball.', 'He is my best teammate.'] },
+      { en: 'half-time', it: 'intervallo', ex: ['At half-time we were losing.', 'We drank water at half-time.'] }
+    ],
+    listen: {
+      title: 'Monday night football',
+      text: 'On Monday evening Andrea\'s team played against a strong team from Florence. In the first half they were losing one to nothing because they made a mistake in defence. At half-time the coach said: stay calm and pass the ball. In the second half Andrea scored with a header, and ten minutes later his teammate scored the winning goal. After the match they went to eat a pizza together.',
+      qs: [
+        { q: 'Where was the other team from?', o: ['Prato', 'Florence', 'Pisa'], a: 1 },
+        { q: 'What was the score at half-time?', o: ['0–1', '1–1', '1–0'], a: 0 },
+        { q: 'How did Andrea score?', o: ['With a header', 'With a penalty', 'From far away'], a: 0 },
+        { q: 'What did they do after the match?', o: ['They went home', 'They ate a pizza', 'They trained'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Free conversation: tell me about your last match or your last weekend.', target: 'past-irr',
+      qs: ['Tell me about your last match.', 'What happened in the first half?', 'Did you play well? Why?', 'What did you do after the match?'],
+      model: 'My last match was on Monday. We started badly and at half-time we were losing. In the second half we played better and we drew two to two. I was tired because I worked a lot that day. After the match I went home and slept.'
+    },
+    translate: {
+      title: 'La partita di lunedì',
+      it: 'Lunedì sera abbiamo giocato contro una squadra di Firenze. Faceva freddo e pioveva. Nel primo tempo stavamo perdendo uno a zero, ma nell\'intervallo l\'allenatore ci ha parlato. Nel secondo tempo abbiamo giocato meglio e ho segnato di testa. Alla fine abbiamo pareggiato due a due. Dopo la partita siamo andati a mangiare una pizza.',
+      model: 'On Monday evening we played against a team from Florence. It was cold and it was raining. In the first half we were losing one to nothing, but at half-time the coach talked to us. In the second half we played better and I scored with a header. In the end we drew two all. After the match we went to eat a pizza.',
+      keys: [
+        { re: 'on monday|monday evening|monday night', en: 'on Monday evening', it: 'lunedì sera', note: 'on + giorno.' },
+        { re: '\\bplayed against\\b', en: 'we played against', it: 'abbiamo giocato contro', note: 'Passato finito: past simple.' },
+        { re: 'it was cold', en: 'it was cold', it: 'faceva freddo', note: 'Il tempo atmosferico: it was + aggettivo.' },
+        { re: 'it was raining|was raining', en: 'it was raining', it: 'pioveva', note: 'Azione in corso: past continuous.' },
+        { re: 'were losing', en: 'we were losing', it: 'stavamo perdendo', note: 'Situazione in corso: past continuous.' },
+        { re: 'half-time|half time|halftime', en: 'at half-time', it: 'nell\'intervallo', note: 'Nel calcio: half-time.' },
+        { re: 'scored', en: 'I scored', it: 'ho segnato', note: 'score → scored.' },
+        { re: 'with a header|with my head|header', en: 'with a header', it: 'di testa', note: 'Il colpo di testa = header.' },
+        { re: '\\bdrew\\b|draw', en: 'we drew', it: 'abbiamo pareggiato', note: 'draw → drew (irregolare).' },
+        { re: 'went to (eat|have)', en: 'we went to eat', it: 'siamo andati a mangiare', note: 'go → went.' }
+      ],
+      qs: [
+        { q: 'What was the weather like?', o: ['Sunny', 'Cold and rainy', 'Hot'], a: 1 },
+        { q: 'Who talked to the team at half-time?', o: ['The captain', 'The coach', 'The referee'], a: 1 },
+        { q: 'What was the final score?', o: ['1–0', '2–2', '2–1'], a: 1 }
+      ]
+    }
+  },
+  { id: 'w2q', w: 2, d: 7, title: 'Weekly quiz 2', goal: 'Quiz settimanale: 10 domande', weekly: true },
+
+  /* ---------- Settimana 3: present perfect ---------- */
+  {
+    id: 'w3d1', w: 3, d: 1, title: 'Have you ever…?', goal: 'Parlare di esperienze con ever / never',
+    rule: 'pp-exp', extra: 'been-gone',
+    items: [
+      { q: 'Have you ever ___ (work) at night?', a: ['worked'] },
+      { q: 'I have never ___ to Japan.', o: ['went', 'been', 'gone'], a: 1 },
+      { q: '___ he ever played in a final?', o: ['Did', 'Has', 'Have'], a: 1 },
+      { q: 'We have ___ (see) that film three times.', a: ['seen'] },
+      { q: 'She has never ___ a forklift.', o: ['drove', 'driven', 'drive'], a: 1 },
+      { q: 'Choose the correct question.', o: ['Did you ever eat sushi?', 'Have you ever eaten sushi?', 'Have you ever ate sushi?'], a: 1 }
+    ],
+    extraItems: [
+      { q: 'The boss isn\'t here: he has ___ to a meeting.', o: ['been', 'gone'], a: 1 },
+      { q: 'I have ___ to Rome many times.', o: ['been', 'gone'], a: 0 }
+    ],
+    cards: [
+      { en: 'ever', it: 'mai (nelle domande)', ex: ['Have you ever been to London?', 'Have you ever won a trophy?'] },
+      { en: 'never', it: 'mai (nelle frasi negative)', ex: ['I have never seen snow here.', 'She has never been late.'] },
+      { en: 'been', it: 'stato (be)', ex: ['I have been to Spain.', 'Have you been there?'] },
+      { en: 'done', it: 'fatto (do)', ex: ['Have you done the report?', 'I have done it twice.'] },
+      { en: 'abroad', it: 'all\'estero', ex: ['Have you ever worked abroad?', 'I want to live abroad.'] },
+      { en: 'twice', it: 'due volte', ex: ['I have been there twice.', 'We have won twice.'] }
+    ],
+    listen: {
+      title: 'Two friends talk about travel',
+      text: 'Giulia: Have you ever been to London? Marco: Yes, I have. I\'ve been there twice, for work. Have you? Giulia: No, never. But I\'ve visited Dublin. Marco: Really? When did you go? Giulia: Two years ago, with my brother. We saw a rugby match. Have you ever seen a rugby match? Marco: No, I haven\'t. I\'ve only watched football!',
+      qs: [
+        { q: 'How many times has Marco been to London?', o: ['Once', 'Twice', 'Never'], a: 1 },
+        { q: 'Which city has Giulia visited?', o: ['London', 'Dublin', 'Edinburgh'], a: 1 },
+        { q: 'When did she go there?', o: ['Last year', 'Two years ago', 'Last month'], a: 1 },
+        { q: 'Has Marco ever seen a rugby match?', o: ['Yes', 'No', 'He doesn\'t remember'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Have you ever…? Ten questions about your experiences.', target: 'pp-exp',
+      qs: ['Have you ever been abroad? Where?', 'Have you ever played in a final?', 'Have you ever worked at night?', 'What is something you have never done but want to do?'],
+      model: 'Yes, I have been to Spain and to France. I have played in a final once, but we lost. I have never worked at night. I have never been to England, but I want to go next year.'
+    },
+    quiz: [
+      { r: 'pp-exp', q: 'I have never ___ a marathon.', o: ['ran', 'run', 'running'], a: 1 },
+      { r: 'pp-exp', q: 'Have you ever ___ (meet) a famous player?', a: ['met'] },
+      { r: 'been-gone', q: 'Where is Sara? — She has ___ home.', o: ['been', 'gone'], a: 1 },
+      { r: 'vocab', q: 'Have you ever worked ___?', o: ['abroad', 'twice', 'never'], a: 0 }
+    ]
+  },
+  {
+    id: 'w3d2', w: 3, d: 2, title: 'My career so far', goal: 'Scegliere tra present perfect e past simple',
+    rule: 'pp-vs-ps',
+    items: [
+      { q: 'I ___ at Eurofresh from 2018 to 2021.', o: ['have worked', 'worked'], a: 1 },
+      { q: 'I ___ in logistics for many years.', o: ['worked', 'have worked'], a: 1 },
+      { q: 'We ___ the new system last month.', o: ['have installed', 'installed'], a: 1 },
+      { q: 'This year the company ___ two new clients.', o: ['got', 'has got'], a: 1 },
+      { q: 'When ___ you finish school?', o: ['have', 'did'], a: 1 },
+      { q: 'I ___ (never / use) SAP.', a: ['have never used', '\'ve never used'] }
+    ],
+    cards: [
+      { en: 'so far', it: 'finora', ex: ['So far I have learned a lot.', 'We have had no problems so far.'] },
+      { en: 'experience', it: 'esperienza', ex: ['I have five years of experience.', 'It was a good experience.'] },
+      { en: 'to join', it: 'entrare in (azienda, squadra)', ex: ['I joined the company in 2023.', 'He joined our team last year.'] },
+      { en: 'to manage', it: 'gestire', ex: ['I manage the shipments.', 'She managed a team of ten.'] },
+      { en: 'purchasing', it: 'ufficio acquisti', ex: ['I worked in purchasing.', 'The purchasing department.'] },
+      { en: 'skill', it: 'competenza', ex: ['Power BI is a useful skill.', 'What skills have you learned?'] }
+    ],
+    listen: {
+      title: 'A job interview',
+      text: 'Interviewer: Tell me about your experience. Candidate: I started my career in purchasing in 2018. I worked there for about three years. Then I moved to logistics. In my current job I have learned SQL and Power BI, and I have built several reports for the managers. Interviewer: Have you ever managed a team? Candidate: Not officially, but last year I trained two new colleagues.',
+      qs: [
+        { q: 'When did the candidate start his career?', o: ['In 2015', 'In 2018', 'In 2021'], a: 1 },
+        { q: 'Where did he start?', o: ['In logistics', 'In purchasing', 'In sales'], a: 1 },
+        { q: 'What has he learned in his current job?', o: ['SQL and Power BI', 'German', 'Accounting'], a: 0 },
+        { q: 'What did he do last year?', o: ['He managed a team', 'He trained two colleagues', 'He changed job'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Tell me about your career.', target: 'pp-vs-ps',
+      qs: ['Where did you start your career?', 'What have you learned in your current job?', 'When did you join your company?', 'What is the most interesting project you have worked on?'],
+      model: 'I started my career in purchasing at Eurofresh in 2018. Then I worked in logistics for a mattress brand. I joined my current company a few years ago. Since then I have learned SQL and Power BI, and I have built reports on courier punctuality.'
+    },
+    quiz: [
+      { r: 'pp-vs-ps', q: 'I ___ him two weeks ago.', o: ['have met', 'met'], a: 1 },
+      { r: 'pp-vs-ps', q: 'We ___ 500 orders today.', o: ['shipped', 'have shipped'], a: 1 },
+      { r: 'pp-vs-ps', q: 'She ___ to the company in 2020.', o: ['has come', 'came'], a: 1 },
+      { r: 'vocab', q: 'I ___ the company in 2023.', o: ['joined', 'managed', 'skilled'], a: 0 }
+    ]
+  },
+  {
+    id: 'w3d3', w: 3, d: 3, title: 'How long have you…?', goal: 'Usare for / since con il present perfect',
+    rule: 'for-since',
+    items: [
+      { q: 'I have lived in Pistoia ___ I was born.', o: ['for', 'since'], a: 1 },
+      { q: 'We have worked together ___ five years.', o: ['for', 'since'], a: 0 },
+      { q: 'How long ___ you played football?', o: ['do', 'have', 'did'], a: 1 },
+      { q: 'She ___ (be) my friend since school.', a: ['has been', '\'s been'] },
+      { q: 'Choose the correct sentence.', o: ['I work here since 2021.', 'I have worked here since 2021.', 'I am working here since 2021.'], a: 1 },
+      { q: 'They have used this software ___ January.', o: ['for', 'since', 'from'], a: 1 }
+    ],
+    cards: [
+      { en: 'for', it: 'da (durata)', ex: ['for three years', 'for a long time'] },
+      { en: 'since', it: 'da (punto di inizio)', ex: ['since 2021', 'since I was a child'] },
+      { en: 'How long…?', it: 'Da quanto tempo…?', ex: ['How long have you lived here?', 'How long have you known him?'] },
+      { en: 'to know / known', it: 'conoscere / conosciuto', ex: ['I have known him for years.', 'How long have you known her?'] },
+      { en: 'a long time', it: 'molto tempo', ex: ['I haven\'t seen him for a long time.', 'It took a long time.'] },
+      { en: 'recently', it: 'recentemente', ex: ['I have changed job recently.', 'Have you seen him recently?'] }
+    ],
+    listen: {
+      title: 'Meeting a new colleague',
+      text: 'Luca: Hi, I\'m Luca. Are you new here? Anna: Yes, I started on Monday. Luca: Welcome! How long have you worked in logistics? Anna: For about six years. Before this job I worked for a courier in Bologna. Luca: Oh, I\'ve been here since 2019. Anna: And do you live in Prato? Luca: No, I\'ve lived in Pistoia for ten years. I drive here every day.',
+      qs: [
+        { q: 'When did Anna start?', o: ['On Monday', 'Last month', 'Yesterday'], a: 0 },
+        { q: 'How long has she worked in logistics?', o: ['Two years', 'Six years', 'Ten years'], a: 1 },
+        { q: 'Since when has Luca worked there?', o: ['2016', '2019', '2021'], a: 1 },
+        { q: 'How long has Luca lived in Pistoia?', o: ['Six years', 'Ten years', 'All his life'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'How long have you…? Talk about your life now.', target: 'for-since',
+      qs: ['How long have you lived in your town?', 'How long have you worked in logistics?', 'How long have you played football?', 'How long have you known your best friend?'],
+      model: 'I have lived in Pistoia since I was born. I have worked in logistics for about six years. I have played football since I was a child. I have known my best friend for twenty years.'
+    },
+    translate: {
+      title: 'Il mio percorso professionale',
+      it: 'Lavoro nella logistica da circa sei anni. Ho iniziato la mia carriera nel 2018 nell\'ufficio acquisti di un\'azienda alimentare, dove sono rimasto tre anni. Poi mi sono trasferito nella logistica. Nel mio lavoro attuale ho imparato SQL e Power BI e ho creato molti report. Non ho mai gestito un team, ma ho formato alcuni nuovi colleghi.',
+      model: 'I have worked in logistics for about six years. I started my career in 2018 in the purchasing department of a food company, where I stayed for three years. Then I moved to logistics. In my current job I have learned SQL and Power BI and I have created many reports. I have never managed a team, but I have trained some new colleagues.',
+      keys: [
+        { re: '(have|\'ve) (worked|been working) in logistics', en: 'I have worked in logistics', it: 'lavoro nella logistica (da…)', note: 'Iniziato nel passato e ancora vero: present perfect, non present simple.' },
+        { re: 'for about six years|for six years|for nearly six years|for around six years', en: 'for about six years', it: 'da circa sei anni', note: 'Durata: for.' },
+        { re: 'started my career in 2018|in 2018 i started|started.*2018', en: 'I started my career in 2018', it: 'ho iniziato nel 2018', note: 'Data precisa: past simple.' },
+        { re: 'purchasing', en: 'purchasing department', it: 'ufficio acquisti', note: 'Ufficio acquisti = purchasing department.' },
+        { re: 'stayed|was there|remained', en: 'where I stayed for three years', it: 'dove sono rimasto tre anni', note: 'Periodo finito: past simple.' },
+        { re: 'moved to logistics|moved into logistics|switched to logistics', en: 'I moved to logistics', it: 'mi sono trasferito nella logistica', note: 'Cambiare reparto = move to.' },
+        { re: '(have|\'ve) learn(ed|t)', en: 'I have learned', it: 'ho imparato', note: 'Risultato senza data: present perfect.' },
+        { re: '(have|\'ve) (created|built|made)', en: 'I have created', it: 'ho creato', note: 'Present perfect: esperienza nel lavoro attuale.' },
+        { re: '(have|\'ve) never managed|(haven\'t|have not) ever managed', en: 'I have never managed', it: 'non ho mai gestito', note: 'never + present perfect.' },
+        { re: '(have|\'ve) trained', en: 'I have trained', it: 'ho formato', note: 'Formare persone = train.' }
+      ],
+      qs: [
+        { q: 'When did the person start their career?', o: ['In 2015', 'In 2018', 'In 2021'], a: 1 },
+        { q: 'How long did they stay in purchasing?', o: ['One year', 'Three years', 'Six years'], a: 1 },
+        { q: 'Have they managed a team?', o: ['Yes', 'No, never', 'Only once'], a: 1 }
+      ]
+    }
+  },
+  {
+    id: 'w3d4', w: 3, d: 4, title: 'Have you done it yet?', goal: 'Aggiornare il capo con just / already / yet',
+    rule: 'just-yet', extra: 'prep-work',
+    items: [
+      { q: 'I\'ve ___ sent you the file: check your inbox.', o: ['just', 'yet', 'ever'], a: 0 },
+      { q: 'Have you called the courier ___?', o: ['already', 'yet', 'just'], a: 1 },
+      { q: 'We\'ve ___ loaded the truck, it\'s ready.', o: ['already', 'yet', 'ever'], a: 0 },
+      { q: 'The client hasn\'t replied ___.', o: ['just', 'already', 'yet'], a: 2 },
+      { q: 'Choose the correct sentence.', o: ['I have finished just.', 'I have just finished.', 'I just have finish.'], a: 1 },
+      { q: 'Choose the correct sentence.', o: ['Has the truck arrived yet?', 'Has yet the truck arrived?', 'Has the truck yet arrived?'], a: 0 }
+    ],
+    extraItems: [
+      { q: 'Sorry, I\'m still ___ work.', o: ['at', 'in', 'on'], a: 0 },
+      { q: 'I went ___ after the match.', o: ['to home', 'home', 'at home'], a: 1 }
+    ],
+    cards: [
+      { en: 'just', it: 'appena', ex: ['I\'ve just arrived.', 'She has just called.'] },
+      { en: 'already', it: 'già', ex: ['I\'ve already done it.', 'Have you already eaten?'] },
+      { en: 'yet', it: 'ancora / già (domande e negative)', ex: ['Not yet.', 'Have you finished yet?'] },
+      { en: 'still', it: 'ancora (continua)', ex: ['I\'m still waiting.', 'Is he still at work?'] },
+      { en: 'to update', it: 'aggiornare', ex: ['I\'ll update you tomorrow.', 'Can you update the file?'] },
+      { en: 'pending', it: 'in sospeso', ex: ['Two orders are still pending.', 'The payment is pending.'] }
+    ],
+    listen: {
+      title: 'A quick update call',
+      text: 'Manager: Hi Andrea, quick update on the Milan shipment. Have the pallets left yet? Andrea: Yes, they\'ve just left, about ten minutes ago. Manager: Great. Have you already sent the documents to the client? Andrea: Not yet. I\'m still waiting for the courier\'s tracking number. Manager: OK. And the invoice? Andrea: I\'ve already checked it, it\'s correct. I\'ll send everything together this afternoon.',
+      qs: [
+        { q: 'When did the pallets leave?', o: ['An hour ago', 'About ten minutes ago', 'Yesterday'], a: 1 },
+        { q: 'Has Andrea sent the documents?', o: ['Yes', 'Not yet', 'He forgot'], a: 1 },
+        { q: 'What is he waiting for?', o: ['The invoice', 'The tracking number', 'The truck'], a: 1 },
+        { q: 'When will he send everything?', o: ['This afternoon', 'Tomorrow', 'Now'], a: 0 }
+      ]
+    },
+    speak: {
+      topic: 'Give your manager an update on your work.', target: 'just-yet',
+      qs: ['What have you already done today?', 'What haven\'t you done yet?', 'What have you just finished?', 'What is still pending?'],
+      model: 'Today I have already checked all the shipments and I have just finished the punctuality report. I haven\'t sent it to my manager yet, because I\'m still waiting for the data from one courier. Two orders are still pending.'
+    },
+    quiz: [
+      { r: 'just-yet', q: 'I haven\'t had lunch ___.', o: ['already', 'yet', 'just'], a: 1 },
+      { r: 'just-yet', q: 'She has ___ left. You can still catch her!', o: ['just', 'yet', 'ever'], a: 0 },
+      { r: 'prep-work', q: 'He stays ___ home on Sundays.', o: ['at', 'in', 'to'], a: 0 },
+      { r: 'vocab', q: 'Two orders are still ___.', o: ['pending', 'already', 'updated'], a: 0 }
+    ]
+  },
+  {
+    id: 'w3d5', w: 3, d: 5, title: 'I\'ve been working on…', goal: 'Present perfect continuous per attività in corso',
+    rule: 'ppc', extra: 'prep-fixed',
+    items: [
+      { q: 'I ___ (work) on this report all morning.', a: ['have been working', '\'ve been working'] },
+      { q: 'How long have you been ___ English?', o: ['study', 'studying', 'studied'], a: 1 },
+      { q: 'We ___ each other since school.', o: ['have known', 'have been knowing'], a: 0 },
+      { q: 'She\'s tired because she ___ all day.', o: ['has been working', 'works', 'worked'], a: 0 },
+      { q: 'It ___ (rain) since this morning.', a: ['has been raining', '\'s been raining'] },
+      { q: 'Choose the correct sentence.', o: ['I am waiting since an hour.', 'I have been waiting for an hour.', 'I wait since one hour.'], a: 1 }
+    ],
+    extraItems: [
+      { q: 'I\'m responsible ___ the courier reports.', o: ['of', 'for', 'to'], a: 1 },
+      { q: 'He is good ___ Power BI.', o: ['in', 'at', 'on'], a: 1 }
+    ],
+    cards: [
+      { en: 'all morning', it: 'tutta la mattina', ex: ['I\'ve been working all morning.', 'It rained all morning.'] },
+      { en: 'to improve', it: 'migliorare', ex: ['My English has been improving.', 'We want to improve punctuality.'] },
+      { en: 'data', it: 'dati', ex: ['The data is ready.', 'I analyse data every day.'] },
+      { en: 'tired', it: 'stanco', ex: ['I\'m tired because I\'ve been running.', 'You look tired.'] },
+      { en: 'to wait for', it: 'aspettare', ex: ['I\'ve been waiting for the courier.', 'Wait for me!'] },
+      { en: 'lately', it: 'ultimamente', ex: ['I\'ve been sleeping badly lately.', 'Have you been training lately?'] }
+    ],
+    listen: {
+      title: 'Talking to a data analyst',
+      text: 'Interviewer: What have you been working on lately? Analyst: I\'ve been building a new dashboard for the logistics team. We\'ve been collecting data on courier delays since January. Interviewer: And what have you found? Analyst: One courier has been arriving late in the south for months. We\'ve already talked to them and the numbers have been improving since October.',
+      qs: [
+        { q: 'What has the analyst been building?', o: ['A website', 'A dashboard', 'An app'], a: 1 },
+        { q: 'Since when have they collected data?', o: ['January', 'October', 'Last year'], a: 0 },
+        { q: 'Where has the courier been late?', o: ['In the north', 'In the south', 'Abroad'], a: 1 },
+        { q: 'Since when have the numbers improved?', o: ['January', 'October', 'Last week'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Answer "Tell me about yourself" for a job interview.', target: 'ppc',
+      qs: ['Tell me about yourself.', 'What have you been working on lately?', 'What are you good at?', 'What have you been doing to improve your English?'],
+      model: 'I\'m Andrea and I have worked in logistics for about six years. Lately I have been working on reports about courier punctuality in Power BI. I\'m good at data analysis and I\'m responsible for monitoring the couriers. I have been studying English every day since March.'
+    },
+    quiz: [
+      { r: 'ppc', q: 'We ___ for the truck for two hours!', o: ['are waiting', 'have been waiting', 'waited'], a: 1 },
+      { r: 'ppc', q: 'How long ___ you been living here?', o: ['are', 'have', 'did'], a: 1 },
+      { r: 'prep-fixed', q: 'She is interested ___ the job.', o: ['in', 'to', 'for'], a: 0 },
+      { r: 'vocab', q: 'I\'ve been sleeping badly ___.', o: ['lately', 'all morning', 'already'], a: 0 }
+    ]
+  },
+  {
+    id: 'w3d6', w: 3, d: 6, title: 'Review and interview', goal: 'Ripasso della settimana 3 e simulazione di colloquio', review: true,
+    rule: 'pp-vs-ps',
+    items: [
+      { r: 'pp-exp', q: 'Have you ever ___ (lead) a project?', a: ['led'] },
+      { r: 'pp-vs-ps', q: 'I ___ my degree in 2015.', o: ['have finished', 'finished'], a: 1 },
+      { r: 'for-since', q: 'I have known him ___ ten years.', o: ['for', 'since'], a: 0 },
+      { r: 'just-yet', q: 'Has the client paid ___?', o: ['yet', 'already', 'just'], a: 0 },
+      { r: 'ppc', q: 'I ___ (study) English for eight months.', a: ['have been studying', '\'ve been studying'] },
+      { r: 'been-gone', q: 'I have ___ to Milan for work many times.', o: ['been', 'gone'], a: 0 }
+    ],
+    cards: [
+      { en: 'strength', it: 'punto di forza', ex: ['My main strength is data analysis.', 'What are your strengths?'] },
+      { en: 'weakness', it: 'punto debole', ex: ['My weakness is public speaking.', 'Everyone has weaknesses.'] },
+      { en: 'to achieve', it: 'ottenere, raggiungere', ex: ['We achieved 95% punctuality.', 'What have you achieved?'] },
+      { en: 'goal', it: 'obiettivo', ex: ['My goal is to work abroad.', 'We reached our goal.'] },
+      { en: 'to apply for', it: 'candidarsi per', ex: ['I applied for the job.', 'Have you applied for it?'] },
+      { en: 'position', it: 'posizione (lavoro)', ex: ['The position is in Milan.', 'I\'m interested in this position.'] }
+    ],
+    listen: {
+      title: 'Interview questions',
+      text: 'Interviewer: Why have you applied for this position? Candidate: I have worked with data for several years and I want to grow in an international company. Interviewer: What have you achieved in your current job? Candidate: I built a report that helped us reduce courier delays by ten percent last year. Interviewer: What is your main weakness? Candidate: My English. That\'s why I have been studying every day since March.',
+      qs: [
+        { q: 'Why has the candidate applied?', o: ['For more money', 'To grow in an international company', 'To work less'], a: 1 },
+        { q: 'What did his report help to reduce?', o: ['Costs', 'Courier delays', 'Errors in invoices'], a: 1 },
+        { q: 'By how much?', o: ['Five percent', 'Ten percent', 'Twenty percent'], a: 1 },
+        { q: 'What is his main weakness?', o: ['His English', 'Excel', 'Teamwork'], a: 0 }
+      ]
+    },
+    speak: {
+      topic: 'Job interview simulation.', target: 'pp-vs-ps',
+      qs: ['Why have you applied for this position?', 'What have you achieved in your current job?', 'What are your strengths and weaknesses?', 'Where do you see yourself in five years?'],
+      model: 'I have applied because I want to grow in an international company. In my current job I have built reports that helped reduce courier delays. My main strength is data analysis; my weakness is my English, but I have been studying every day since March.'
+    },
+    translate: {
+      title: 'Email di aggiornamento al responsabile',
+      it: 'Ciao Marco, ti scrivo per aggiornarti sul report dei corrieri. Ho appena finito di caricare i dati di ottobre e ho già controllato le consegne in ritardo. Non ho ancora ricevuto i numeri di un corriere, quindi il report non è completo. Da settembre la puntualità è migliorata del cinque per cento. Ti mando il file appena è pronto. Grazie, Andrea',
+      model: 'Hi Marco, I\'m writing to update you on the courier report. I have just finished uploading the October data and I have already checked the late deliveries. I haven\'t received the numbers from one courier yet, so the report isn\'t complete. Since September punctuality has improved by five percent. I\'ll send you the file as soon as it\'s ready. Thanks, Andrea',
+      keys: [
+        { re: '(i\'m|i am) writing to', en: 'I\'m writing to update you', it: 'ti scrivo per aggiornarti', note: 'Apertura tipica delle email.' },
+        { re: 'just (finished|completed)', en: 'I have just finished', it: 'ho appena finito', note: 'appena = just, prima del participio.' },
+        { re: 'already checked', en: 'I have already checked', it: 'ho già controllato', note: 'già = already.' },
+        { re: 'late deliveries|delayed deliveries', en: 'late deliveries', it: 'consegne in ritardo', note: 'Aggettivo prima del nome.' },
+        { re: '(haven\'t|have not) (received|got)', en: 'I haven\'t received', it: 'non ho ancora ricevuto', note: 'Negativa con present perfect…' },
+        { re: '\\byet\\b', en: '…yet', it: '…ancora', note: '…e "yet" alla fine.' },
+        { re: 'since september', en: 'since September', it: 'da settembre', note: 'Punto di inizio: since.' },
+        { re: '(has|\'s) improved', en: 'punctuality has improved', it: 'la puntualità è migliorata', note: 'Da un momento passato fino a oggi: present perfect.' },
+        { re: 'as soon as', en: 'as soon as it\'s ready', it: 'appena è pronto', note: 'Dopo "as soon as" presente, non will.' }
+      ],
+      qs: [
+        { q: 'Which month\'s data has Andrea uploaded?', o: ['September', 'October', 'November'], a: 1 },
+        { q: 'Why isn\'t the report complete?', o: ['A courier\'s numbers are missing', 'The system is down', 'Marco is on holiday'], a: 0 },
+        { q: 'How much has punctuality improved?', o: ['Two percent', 'Five percent', 'Ten percent'], a: 1 }
+      ]
+    }
+  },
+  { id: 'w3q', w: 3, d: 7, title: 'Weekly quiz 3', goal: 'Quiz settimanale: 10 domande', weekly: true },
+
+  /* ---------- Settimana 4: il futuro ---------- */
+  {
+    id: 'w4d1', w: 4, d: 1, title: 'My plans', goal: 'Parlare di piani e intenzioni con going to',
+    rule: 'going-to', extra: 'time-future',
+    items: [
+      { q: 'I ___ (change) my car next year.', a: ['am going to change', '\'m going to change'] },
+      { q: 'She is going ___ a course in Power BI.', o: ['take', 'to take', 'taking'], a: 1 },
+      { q: 'What are you going ___ after work?', o: ['do', 'to do', 'doing'], a: 1 },
+      { q: 'We ___ going to open on Saturday.', o: ['is', 'are', 'am'], a: 1 },
+      { q: 'Look at the sky! It ___ rain.', o: ['is going to', 'will to', 'goes to'], a: 0 },
+      { q: 'They ___ (not / play) on Monday.', a: ['aren\'t going to play', 'are not going to play', '\'re not going to play'] }
+    ],
+    extraItems: [
+      { q: 'The new shelves arrive ___ week.', o: ['next', 'the next', 'on next'], a: 0 },
+      { q: 'I\'ll be there ___ ten minutes.', o: ['after', 'in', 'between'], a: 1 }
+    ],
+    cards: [
+      { en: 'to plan', it: 'pianificare', ex: ['What are you planning to do?', 'We planned everything.'] },
+      { en: 'to aim to', it: 'puntare a', ex: ['I aim to reach B1 next year.', 'We aim to reduce delays.'] },
+      { en: 'to decide', it: 'decidere', ex: ['I\'ve decided to change job.', 'Have you decided yet?'] },
+      { en: 'next', it: 'prossimo', ex: ['next week', 'next Monday'] },
+      { en: 'in two weeks', it: 'tra due settimane', ex: ['We play again in two weeks.', 'I\'ll finish in two weeks.'] },
+      { en: 'goal', it: 'obiettivo', ex: ['My goal is to speak fluently.', 'We scored a goal.'] }
+    ],
+    listen: {
+      title: 'New year plans',
+      text: 'Next year I\'m going to change a few things. First, I\'m going to take an English exam, probably the TOEIC, because I want to apply for international jobs. I\'m also going to train three times a week, not two. And in summer I\'m going to visit Scotland with my girlfriend. I\'m not going to work at weekends anymore!',
+      qs: [
+        { q: 'Which exam is he going to take?', o: ['IELTS', 'TOEIC', 'Cambridge B2'], a: 1 },
+        { q: 'Why?', o: ['For fun', 'To apply for international jobs', 'His boss asked'], a: 1 },
+        { q: 'How many times a week is he going to train?', o: ['Two', 'Three', 'Four'], a: 1 },
+        { q: 'Where is he going in summer?', o: ['Ireland', 'Scotland', 'England'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'What are you going to do next year?', target: 'going-to',
+      qs: ['What are you going to do next weekend?', 'What are you going to change next year?', 'Are you going to take an English exam?', 'Where are you going to go on holiday?'],
+      model: 'Next weekend I\'m going to rest and watch a match. Next year I\'m going to take an English exam and I\'m going to apply for jobs in international companies. In summer I\'m going to visit London.'
+    },
+    quiz: [
+      { r: 'going-to', q: 'I\'m going ___ my boss tomorrow.', o: ['call', 'to call', 'calling'], a: 1 },
+      { r: 'going-to', q: 'Careful! You ___ fall!', o: ['are going to', 'will to', 'go to'], a: 0 },
+      { r: 'time-future', q: 'See you ___ Friday!', o: ['next', 'the next', 'on next'], a: 0 },
+      { r: 'vocab', q: 'My ___ is to speak English fluently.', o: ['goal', 'next', 'plan to'], a: 0 }
+    ]
+  },
+  {
+    id: 'w4d2', w: 4, d: 2, title: 'My agenda', goal: 'Appuntamenti fissati con il present continuous',
+    rule: 'pc-future', extra: 'prep-time',
+    items: [
+      { q: 'I ___ (meet) the supplier on Tuesday at 10.', a: ['am meeting', '\'m meeting'] },
+      { q: 'We ___ against Prato next Monday.', o: ['play', 'are playing', 'will to play'], a: 1 },
+      { q: 'What ___ you doing on Friday evening?', o: ['do', 'are', 'will'], a: 1 },
+      { q: 'She ___ (fly) to Madrid tomorrow morning.', a: ['is flying', '\'s flying'] },
+      { q: 'Choose the most natural sentence for a booked appointment.', o: ['I see the dentist at 5.', 'I\'m seeing the dentist at 5.', 'I will to see the dentist at 5.'], a: 1 },
+      { q: 'They ___ (not / come) to the meeting.', a: ['aren\'t coming', 'are not coming', '\'re not coming'] }
+    ],
+    extraItems: [
+      { q: 'The call is ___ Wednesday ___ 3 p.m.', o: ['on / at', 'in / at', 'at / on'], a: 0 },
+      { q: 'The audit is ___ December.', o: ['on', 'in', 'at'], a: 1 }
+    ],
+    cards: [
+      { en: 'appointment', it: 'appuntamento', ex: ['I have a doctor\'s appointment.', 'Can we move the appointment?'] },
+      { en: 'to schedule', it: 'programmare, fissare', ex: ['Let\'s schedule a call.', 'The meeting is scheduled for Monday.'] },
+      { en: 'to postpone', it: 'rimandare', ex: ['They postponed the meeting.', 'Can we postpone it to Friday?'] },
+      { en: 'available', it: 'disponibile', ex: ['Are you available on Tuesday?', 'I\'m not available tomorrow.'] },
+      { en: 'supplier', it: 'fornitore', ex: ['I\'m meeting a supplier.', 'We changed supplier.'] },
+      { en: 'to confirm', it: 'confermare', ex: ['Can you confirm the time?', 'I\'ll confirm by email.'] }
+    ],
+    listen: {
+      title: 'Booking a meeting by phone',
+      text: 'Supplier: Hello, this is Laura from PackPro. I\'d like to meet you to present our new boxes. Are you available next week? Andrea: Let me check. On Monday I\'m visiting the warehouse in Bologna, and on Tuesday morning I\'m meeting my manager. Tuesday afternoon is free. Supplier: Perfect. Is 3 p.m. OK? Andrea: Yes, 3 p.m. on Tuesday. Can you confirm by email? Supplier: Sure, I\'ll send it today.',
+      qs: [
+        { q: 'Why does Laura want to meet?', o: ['To present new boxes', 'To complain', 'To get a job'], a: 0 },
+        { q: 'Where is Andrea going on Monday?', o: ['Milan', 'Bologna', 'Florence'], a: 1 },
+        { q: 'When is the meeting?', o: ['Monday at 3', 'Tuesday at 3 p.m.', 'Tuesday morning'], a: 1 },
+        { q: 'How will Laura confirm?', o: ['By phone', 'By email', 'By message'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Organise a call with a supplier.', target: 'pc-future',
+      qs: ['What are you doing next Monday?', 'Are you meeting anyone this week?', 'When are you playing your next match?', 'Are you available on Thursday afternoon?'],
+      model: 'Next Monday I\'m working until five and in the evening I\'m playing a match. On Wednesday I\'m meeting a supplier. I\'m not available on Thursday afternoon, but Friday morning is free.'
+    },
+    quiz: [
+      { r: 'pc-future', q: 'I ___ my parents for dinner on Sunday.', o: ['see', 'am seeing', 'saw'], a: 1 },
+      { r: 'pc-future', q: 'Are you ___ to the party tonight?', o: ['come', 'coming', 'came'], a: 1 },
+      { r: 'prep-time', q: 'My next match is ___ Monday.', o: ['in', 'on', 'at'], a: 1 },
+      { r: 'vocab', q: 'Can we ___ the meeting to next week?', o: ['postpone', 'confirm', 'schedule for'], a: 0 }
+    ]
+  },
+  {
+    id: 'w4d3', w: 4, d: 3, title: 'I\'ll do it!', goal: 'Decisioni, offerte e promesse con will',
+    rule: 'will',
+    items: [
+      { q: 'The phone is ringing. — I ___ answer it.', o: ['\'ll', '\'m going to', 'answer'], a: 0 },
+      { q: 'I promise I ___ (send) it today.', a: ['will send', '\'ll send'] },
+      { q: 'I think we ___ win on Monday.', o: ['will', 'are', 'going'], a: 0 },
+      { q: 'Don\'t worry, I ___ forget.', o: ['don\'t', 'won\'t', 'not will'], a: 1 },
+      { q: 'Choose the correct sentence.', o: ['I will to call you back.', 'I will call you back.', 'I will calling you back.'], a: 1 },
+      { q: '___ you help me with these boxes?', o: ['Will', 'Do', 'Are'], a: 0 }
+    ],
+    cards: [
+      { en: 'I\'ll check', it: 'controllo subito', ex: ['I\'ll check and call you back.', 'Give me a minute, I\'ll check.'] },
+      { en: 'to call back', it: 'richiamare', ex: ['I\'ll call you back in five minutes.', 'Can you call me back?'] },
+      { en: 'urgent', it: 'urgente', ex: ['It\'s an urgent order.', 'Is it urgent?'] },
+      { en: 'to promise', it: 'promettere', ex: ['I promise it won\'t happen again.', 'He promised to help.'] },
+      { en: 'probably', it: 'probabilmente', ex: ['It will probably arrive on Friday.', 'I\'ll probably be late.'] },
+      { en: 'to sort out', it: 'sistemare, risolvere', ex: ['I\'ll sort it out.', 'We sorted out the problem.'] }
+    ],
+    listen: {
+      title: 'An urgent request',
+      text: 'Client: Hello, it\'s urgent. Our order for the bookshop in Rome hasn\'t left yet and they open tomorrow. Andrea: I\'m sorry. I\'ll check right now. … OK, the pallets are ready but the courier is full. I\'ll call another courier. Client: Will it arrive tomorrow? Andrea: It will probably arrive by noon. I\'ll send you the tracking number in ten minutes, I promise. Client: Thank you so much.',
+      qs: [
+        { q: 'Where is the bookshop?', o: ['Milan', 'Rome', 'Naples'], a: 1 },
+        { q: 'Why hasn\'t the order left?', o: ['It isn\'t ready', 'The courier is full', 'The address is wrong'], a: 1 },
+        { q: 'When will it probably arrive?', o: ['Tonight', 'By noon tomorrow', 'Next week'], a: 1 },
+        { q: 'What will Andrea send in ten minutes?', o: ['The invoice', 'The tracking number', 'A discount'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Handle an urgent request from a client.', target: 'will',
+      qs: ['A client says their order is late. What do you say?', 'The client asks when it will arrive. What do you answer?', 'What will you do now?', 'Make a promise to the client.'],
+      model: 'I\'m very sorry. I\'ll check the order right now. I think it will arrive tomorrow morning. I\'ll call the courier and I\'ll send you the tracking number in ten minutes. I promise it won\'t happen again.'
+    },
+    translate: {
+      title: 'Organizzare una riunione con un fornitore',
+      it: 'Buongiorno Laura, grazie per la sua email. Martedì prossimo sono a Bologna tutto il giorno, ma mercoledì pomeriggio sono libero. Possiamo vederci alle 15 nel nostro magazzino? Le mando l\'indirizzo oggi. Se il treno è in ritardo, mi chiami pure. Non vedo l\'ora di conoscere i vostri nuovi imballaggi. Cordiali saluti, Andrea',
+      model: 'Good morning Laura, thank you for your email. Next Tuesday I\'m in Bologna all day, but on Wednesday afternoon I\'m free. Can we meet at 3 p.m. in our warehouse? I\'ll send you the address today. If your train is late, please call me. I look forward to seeing your new packaging. Best regards, Andrea',
+      keys: [
+        { re: 'thank you for your email|thanks for your email', en: 'thank you for your email', it: 'grazie per la sua email', note: 'thank you FOR.' },
+        { re: 'next tuesday', en: 'next Tuesday', it: 'martedì prossimo', note: '"next" senza "the" né preposizione.' },
+        { re: 'all day', en: 'all day', it: 'tutto il giorno', note: 'Senza "the".' },
+        { re: 'on wednesday afternoon|wednesday afternoon', en: 'on Wednesday afternoon', it: 'mercoledì pomeriggio', note: 'on + giorno (anche con afternoon).' },
+        { re: 'can we meet|could we meet|shall we meet', en: 'Can we meet', it: 'possiamo vederci', note: 'Proposta: Can we…?' },
+        { re: 'at 3|at three|at 15', en: 'at 3 p.m.', it: 'alle 15', note: 'at + orario.' },
+        { re: '(i\'ll|i will) send', en: 'I\'ll send you', it: 'le mando', note: 'Offerta/promessa decisa ora: will.' },
+        { re: 'if (your|the) train is late', en: 'If your train is late', it: 'se il treno è in ritardo', note: 'Dopo "if" presente, non will.' },
+        { re: 'look forward to (seeing|meeting|discovering|learning)', en: 'I look forward to seeing', it: 'non vedo l\'ora di', note: 'look forward to + -ing.' },
+        { re: 'regards', en: 'Best regards', it: 'Cordiali saluti', note: 'Chiusura formale.' }
+      ],
+      qs: [
+        { q: 'Where is Andrea next Tuesday?', o: ['Milan', 'Bologna', 'At home'], a: 1 },
+        { q: 'When is he free?', o: ['Tuesday morning', 'Wednesday afternoon', 'Friday'], a: 1 },
+        { q: 'What will he send today?', o: ['The address', 'The invoice', 'The train ticket'], a: 0 }
+      ]
+    }
+  },
+  {
+    id: 'w4d4', w: 4, d: 4, title: 'Will or going to?', goal: 'Scegliere tra will e going to; prevedere i tempi',
+    rule: 'will-going', extra: 'by-until',
+    items: [
+      { q: 'I\'ve already decided: I ___ ask for a raise.', o: ['will', '\'m going to'], a: 1 },
+      { q: 'That bag looks heavy. I ___ carry it for you.', o: ['\'ll', '\'m going to'], a: 0 },
+      { q: 'I think the shipment ___ arrive on Friday.', o: ['will', 'is'], a: 0 },
+      { q: 'Look at the traffic! We ___ be late.', o: ['will', 'are going to'], a: 1 },
+      { q: 'We\'ve booked a table: we ___ have dinner at 9.', o: ['will', 'are going to'], a: 1 },
+      { q: 'Maybe I ___ call you later.', o: ['\'ll', '\'m going to'], a: 0 }
+    ],
+    extraItems: [
+      { q: 'Please send the documents ___ Thursday.', o: ['by', 'until'], a: 0 },
+      { q: 'The office is open ___ 6 p.m.', o: ['by', 'until'], a: 1 }
+    ],
+    cards: [
+      { en: 'likely', it: 'probabile', ex: ['A delay is likely.', 'It\'s likely to rain.'] },
+      { en: 'expected', it: 'previsto', ex: ['The truck is expected at 6.', 'Delivery is expected tomorrow.'] },
+      { en: 'by Friday', it: 'entro venerdì', ex: ['Send it by Friday.', 'We need it by Friday.'] },
+      { en: 'until', it: 'fino a', ex: ['I work until five.', 'Wait until I call you.'] },
+      { en: 'forecast', it: 'previsione', ex: ['The weather forecast says rain.', 'Our sales forecast is good.'] },
+      { en: 'delay', it: 'ritardo', ex: ['We expect a delay.', 'Sorry for the delay.'] }
+    ],
+    listen: {
+      title: 'Traffic and weather update',
+      text: 'Good afternoon, here is the traffic and weather update. There\'s a long queue on the A11 near Prato because of an accident, so drivers are going to need at least forty extra minutes. The weather forecast for tomorrow: it will probably rain in the morning, but the afternoon will be sunny. Temperatures will stay around twelve degrees until the weekend.',
+      qs: [
+        { q: 'Where is the queue?', o: ['On the A1 near Florence', 'On the A11 near Prato', 'In Pistoia centre'], a: 1 },
+        { q: 'How much extra time do drivers need?', o: ['Twenty minutes', 'Forty minutes', 'One hour'], a: 1 },
+        { q: 'What will the weather be like tomorrow morning?', o: ['Sunny', 'Rainy', 'Snowy'], a: 1 },
+        { q: 'What will temperatures be?', o: ['Around twelve degrees', 'Around twenty degrees', 'Below zero'], a: 0 }
+      ]
+    },
+    speak: {
+      topic: 'Predict delivery times and your next match.', target: 'will-going',
+      qs: ['When do you think the next shipment will arrive?', 'What are you going to do this evening?', 'Who do you think will win your next match?', 'What will you do if a courier is late?'],
+      model: 'I think the next shipment will arrive on Friday, but there is a strike, so it\'s going to be late. This evening I\'m going to train. I think we will win our next match because the other team is weaker.'
+    },
+    quiz: [
+      { r: 'will-going', q: 'I can\'t open this. — Give it to me, I ___ do it.', o: ['\'ll', '\'m going to'], a: 0 },
+      { r: 'will-going', q: 'We\'ve decided: we ___ move to Florence.', o: ['will', 'are going to'], a: 1 },
+      { r: 'by-until', q: 'I\'ll wait ___ you arrive.', o: ['by', 'until'], a: 1 },
+      { r: 'vocab', q: 'The truck is ___ at six.', o: ['expected', 'likely to', 'forecast'], a: 0 }
+    ]
+  },
+  {
+    id: 'w4d5', w: 4, d: 5, title: 'If…', goal: 'Il primo condizionale per negoziare e prevedere',
+    rule: 'first-cond', extra: 'look-forward',
+    items: [
+      { q: 'If the courier ___ late again, we\'ll change courier.', o: ['will be', 'is', 'was'], a: 1 },
+      { q: 'If you send the order today, it ___ (arrive) tomorrow.', a: ['will arrive', '\'ll arrive'] },
+      { q: 'I\'ll call you when I ___ home.', o: ['will get', 'get', 'got'], a: 1 },
+      { q: 'We won\'t win ___ we play as a team.', o: ['if', 'unless', 'when'], a: 1 },
+      { q: 'Choose the correct sentence.', o: ['If it will rain, we stay home.', 'If it rains, we\'ll stay home.', 'If it rains, we stay home tomorrow will.'], a: 1 },
+      { q: 'As soon as the truck ___, I\'ll let you know.', o: ['arrives', 'will arrive', 'arrived'], a: 0 }
+    ],
+    extraItems: [
+      { q: 'I look forward to ___ from you.', o: ['hear', 'hearing', 'heard'], a: 1 },
+      { q: 'We\'re looking forward ___ the match.', o: ['for', 'to', 'at'], a: 1 }
+    ],
+    cards: [
+      { en: 'unless', it: 'a meno che', ex: ['We\'ll lose unless we improve.', 'Don\'t call unless it\'s urgent.'] },
+      { en: 'as soon as', it: 'non appena', ex: ['I\'ll call you as soon as I know.', 'As soon as it arrives, tell me.'] },
+      { en: 'to negotiate', it: 'negoziare', ex: ['We negotiated a better price.', 'Can we negotiate the date?'] },
+      { en: 'discount', it: 'sconto', ex: ['If you order 100, we\'ll give you a discount.', 'Is there a discount?'] },
+      { en: 'deadline', it: 'scadenza', ex: ['If we miss the deadline, we\'ll pay a fee.', 'The deadline is Friday.'] },
+      { en: 'to look forward to', it: 'non vedere l\'ora di', ex: ['I look forward to hearing from you.', 'I\'m looking forward to the weekend.'] }
+    ],
+    listen: {
+      title: 'A short negotiation',
+      text: 'Supplier: If you order five thousand boxes, we\'ll give you a ten percent discount. Andrea: That sounds good, but we need them by the end of the month. Will that be possible? Supplier: If you confirm today, we\'ll deliver them in two weeks. Andrea: And if there\'s a delay? Supplier: If we deliver late, we\'ll pay the transport. Andrea: OK. I\'ll talk to my manager and I\'ll confirm as soon as I can.',
+      qs: [
+        { q: 'How many boxes for the discount?', o: ['500', '5,000', '50,000'], a: 1 },
+        { q: 'How big is the discount?', o: ['5%', '10%', '15%'], a: 1 },
+        { q: 'When will they deliver if Andrea confirms today?', o: ['In one week', 'In two weeks', 'At the end of the month'], a: 1 },
+        { q: 'What happens if the supplier is late?', o: ['They pay the transport', 'They give more boxes', 'Nothing'], a: 0 }
+      ]
+    },
+    speak: {
+      topic: 'Negotiate a delivery date with a supplier.', target: 'first-cond',
+      qs: ['If the supplier is late, what will you do?', 'What will you offer if they deliver earlier?', 'What will happen if you miss the deadline?', 'What will you do as soon as you get the confirmation?'],
+      model: 'If the supplier is late, we\'ll ask for a discount. If they deliver earlier, we\'ll order more next time. If we miss the deadline, the client won\'t be happy. As soon as I get the confirmation, I\'ll tell my manager.'
+    },
+    quiz: [
+      { r: 'first-cond', q: 'If I ___ time, I\'ll help you.', o: ['will have', 'have', 'had'], a: 1 },
+      { r: 'first-cond', q: 'We ___ miss the flight if we don\'t leave now.', o: ['will', 'are', 'do'], a: 0 },
+      { r: 'look-forward', q: 'I look forward to ___ you on Monday.', o: ['see', 'seeing', 'saw'], a: 1 },
+      { r: 'vocab', q: 'Don\'t call me ___ it\'s urgent.', o: ['unless', 'as soon as', 'if not'], a: 0 }
+    ]
+  },
+  {
+    id: 'w4d6', w: 4, d: 6, title: 'Review of the month', goal: 'Ripasso del mese: presente, passato, present perfect, futuro', review: true,
+    rule: 'ps-form',
+    items: [
+      { r: 'ps-form', q: 'My manager ___ (check) the report every Friday.', a: ['checks'] },
+      { r: 'pc-form', q: 'Right now I ___ (study) English.', a: ['am studying', '\'m studying'] },
+      { r: 'past-irr', q: 'Last week we ___ a big order.', o: ['get', 'got', 'have got'], a: 1 },
+      { r: 'pp-vs-ps', q: 'I ___ three matches this month.', o: ['played', 'have played'], a: 1 },
+      { r: 'for-since', q: 'I have studied English ___ March.', o: ['for', 'since'], a: 1 },
+      { r: 'first-cond', q: 'If we ___ on Monday, we\'ll be first.', o: ['win', 'will win', 'won'], a: 0 }
+    ],
+    cards: [
+      { en: 'holiday', it: 'vacanza', ex: ['I\'m going on holiday in August.', 'Where did you go on holiday?'] },
+      { en: 'to book', it: 'prenotare', ex: ['I\'ve booked a hotel.', 'Did you book the flight?'] },
+      { en: 'flight', it: 'volo', ex: ['The flight leaves at 7.', 'Our flight was late.'] },
+      { en: 'to look for', it: 'cercare', ex: ['I\'m looking for a cheap hotel.', 'What are you looking for?'] },
+      { en: 'trip', it: 'viaggio', ex: ['We\'re planning a trip to Scotland.', 'How was your trip?'] },
+      { en: 'to save', it: 'risparmiare', ex: ['I\'m saving money for the trip.', 'We saved 20%.'] }
+    ],
+    listen: {
+      title: 'Planning a weekend trip',
+      text: 'Andrea: I\'m planning a weekend away with my girlfriend in February. We\'ve never been to Venice in winter. Friend: Nice! Have you booked anything yet? Andrea: Not yet. I\'m looking for a small hotel near the centre. Friend: If you book now, you\'ll find better prices. Last year I went in February and the hotel cost only ninety euros a night. Andrea: Great, I\'ll look this evening.',
+      qs: [
+        { q: 'When is the trip?', o: ['In January', 'In February', 'In March'], a: 1 },
+        { q: 'Have they been to Venice in winter?', o: ['Yes, once', 'No, never', 'Many times'], a: 1 },
+        { q: 'What does the friend suggest?', o: ['Book now', 'Go by car', 'Wait until summer'], a: 0 },
+        { q: 'How much did the friend\'s hotel cost?', o: ['Seventy euros', 'Ninety euros', 'A hundred and ninety euros'], a: 1 }
+      ]
+    },
+    speak: {
+      topic: 'Free conversation: your month, your progress and your plans.', target: 'pp-vs-ps',
+      qs: ['What have you learned this month?', 'What did you do last weekend?', 'What are you going to do next weekend?', 'What will you do if you reach your English goal?'],
+      model: 'This month I have learned to use the present perfect and the future. Last weekend I played football and I visited my parents. Next weekend I\'m going to plan a trip. If I reach my goal, I\'ll apply for an international job.'
+    },
+    translate: {
+      title: 'Le vacanze che sto programmando',
+      it: 'Sto programmando un weekend con la mia ragazza a febbraio. Non siamo mai stati a Venezia d\'inverno, quindi abbiamo deciso di andarci. Partiremo venerdì sera in treno e torneremo domenica. Non ho ancora prenotato l\'hotel, ma lo farò stasera. Se il tempo sarà bello, faremo un giro in barca. Non vedo l\'ora di partire!',
+      model: 'I\'m planning a weekend with my girlfriend in February. We have never been to Venice in winter, so we have decided to go there. We are leaving on Friday evening by train and we are coming back on Sunday. I haven\'t booked the hotel yet, but I\'ll do it this evening. If the weather is nice, we\'ll take a boat trip. I can\'t wait to leave!',
+      keys: [
+        { re: '(i\'m|i am) planning', en: 'I\'m planning', it: 'sto programmando', note: 'Piano in corso: present continuous.' },
+        { re: 'in february', en: 'in February', it: 'a febbraio', note: 'in + mese.' },
+        { re: '(have|\'ve) never been', en: 'we have never been', it: 'non siamo mai stati', note: 'Esperienza: present perfect + never + been.' },
+        { re: 'in (the )?winter', en: 'in winter', it: 'd\'inverno', note: 'in + stagione.' },
+        { re: '(are|\'re) leaving|(will|\'ll) leave|are going to leave', en: 'we are leaving', it: 'partiremo', note: 'Programma fissato: present continuous (o will/going to).' },
+        { re: 'by train', en: 'by train', it: 'in treno', note: 'by + mezzo, senza articolo.' },
+        { re: '(haven\'t|have not) booked', en: 'I haven\'t booked', it: 'non ho prenotato', note: 'Negativa con present perfect…' },
+        { re: '\\byet\\b', en: '…yet', it: '…ancora', note: '…e "yet" alla fine.' },
+        { re: 'if the weather is', en: 'If the weather is nice', it: 'se il tempo sarà bello', note: 'Dopo "if" presente, anche se in italiano c\'è il futuro.' },
+        { re: 'can\'t wait|look forward', en: 'I can\'t wait to leave', it: 'non vedo l\'ora di partire', note: 'can\'t wait to + verbo, o look forward to + -ing.' }
+      ],
+      qs: [
+        { q: 'Where are they going?', o: ['Venice', 'Verona', 'Rome'], a: 0 },
+        { q: 'How are they travelling?', o: ['By car', 'By train', 'By plane'], a: 1 },
+        { q: 'What will they do if the weather is nice?', o: ['Visit a museum', 'Take a boat trip', 'Go shopping'], a: 1 }
+      ]
+    }
+  },
+  { id: 'w4q', w: 4, d: 7, title: 'Monthly test', goal: 'Verifica di fine mese: 20 domande su tutto il mese', weekly: true, month: true }
+);
+
+const WEEK_TITLES = {
+  1: 'Il presente: lavoro e routine',
+  2: 'Il passato: raccontare cosa è successo',
+  3: 'Present perfect: esperienze e risultati',
+  4: 'Il futuro: piani, appuntamenti, previsioni'
+};
 
 /* ===== English Coach: logica dell'app ===== */
 const $ = s => document.querySelector(s);
@@ -1111,31 +2308,35 @@ function blockTranslate() {
 
 /* Quiz settimanale: 10 domande, risposte alla fine, punti deboli */
 function weekRules(w) { const s = new Set(); LESSONS.filter(L => L.w === w && !L.weekly).forEach(L => { if (!L.review) s.add(L.rule); if (L.extra) s.add(L.extra); (L.items || []).forEach(i => i.r && s.add(i.r)); }); return [...s]; }
-function buildWeekly(w) {
-  const rules = weekRules(w), errs = (S('ec-errors') || []).filter(e => e.w === w && RULES[e.r]);
+function buildWeekly(w, month) {
+  const ws = month ? [...new Set(LESSONS.map(L => L.w))].filter(x => x <= w) : [w];
+  const N = month ? { g: 8, v: 6, l: 4, s: 2 } : { g: 4, v: 3, l: 2, s: 1 };
+  const rules = [...new Set(ws.flatMap(weekRules))], errs = (S('ec-errors') || []).filter(e => ws.includes(e.w) && RULES[e.r]);
   const weight = r => 1 + errs.filter(e => e.r === r).length;
-  const pickRules = shuffle(rules).sort((a, b) => weight(b) - weight(a)).slice(0, 4);
+  const pickRules = shuffle(rules).sort((a, b) => weight(b) - weight(a)).slice(0, N.g);
   const qs = pickRules.map(r => Object.assign({ r, kind: 'Grammar' }, shuffle(RULES[r].pool)[0]));
-  const cards = shuffle(LESSONS.filter(L => L.w === w).flatMap(L => L.cards || []));
+  const cards = shuffle(LESSONS.filter(L => ws.includes(L.w)).flatMap(L => L.cards || []));
   const vc = cards.filter(c => !/…/.test(c.en));
   const W = c => c.en.replace(/^to /, '').trim();
-  vc.slice(0, 3).forEach(c => {
+  vc.slice(0, N.v).forEach(c => {
     const word = W(c), re = new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*', 'i');
     const ex = (c.ex || []).find(x => re.test(x));
     const q = ex ? ex.replace(re, '___') + `  (${c.it})` : `How do you say "${c.it}" in English?`;
     const o = shuffle([word, ...shuffle(vc.filter(x => x !== c)).slice(0, 2).map(W)]);
     qs.push({ r: 'vocab', kind: 'Vocabulary', q, o, a: o.indexOf(word), expl: `${c.en} = ${c.it}. ${(c.ex || [])[0] || ''}` });
   });
-  const sents = shuffle(LESSONS.filter(L => L.w === w).flatMap(L => (L.cards || []).flatMap(c => c.ex || [])));
-  for (let k = 0; k < 2; k++) { const s = sents[k], o = shuffle([s, sents[k + 2], sents[k + 4]]); qs.push({ r: 'listening', kind: 'Listening', q: 'Which sentence do you hear?', listen: s, o, a: o.indexOf(s), expl: s }); }
-  qs.push({ r: 'speaking', kind: 'Speaking', speak: sents[6], q: 'Say this sentence aloud:', expl: sents[6] });
+  const sents = shuffle([...new Set(LESSONS.filter(L => ws.includes(L.w)).flatMap(L => (L.cards || []).flatMap(c => c.ex || [])))]);
+  for (let k = 0; k < N.l; k++) { const s = sents[k], o = shuffle([s, sents[N.l + 2 * k], sents[N.l + 2 * k + 1]]); qs.push({ r: 'listening', kind: 'Listening', q: 'Which sentence do you hear?', listen: s, o, a: o.indexOf(s), expl: s }); }
+  for (let k = 0; k < N.s; k++) { const s = sents[3 * N.l + k]; qs.push({ r: 'speaking', kind: 'Speaking', speak: s, q: 'Say this sentence aloud:', expl: s }); }
   return qs;
 }
 function blockWeekly() {
-  const L = SESSION.L, w = L.w, body = shell('Quiz settimanale ' + w, '10 domande · risposte alla fine');
-  const qs = buildWeekly(w), ans = [];
+  const L = SESSION.L, w = L.w, M = !!L.month, title = M ? 'Verifica di fine mese' : 'Quiz settimanale ' + w;
+  const qs = buildWeekly(w, M), ans = [], tot = qs.length;
+  const body = shell(title, tot + ' domande · risposte alla fine');
   let i = 0;
-  body.innerHTML = `<div class="card"><div class="tag">Weekly quiz</div><h2>10 domande sulla settimana ${w}</h2><p>4 di grammatica, 3 di vocabolario, 2 di ascolto e 1 di parlato. Non vedrai se hai risposto bene fino alla fine.</p></div><button class="btn block" type="button" id="go">Inizia</button>`;
+  body.innerHTML = M ? `<div class="card"><div class="tag">Monthly test</div><h2>${tot} domande su tutto il mese</h2><p>8 di grammatica, 6 di vocabolario, 4 di ascolto e 2 di parlato, su tutte le regole delle settimane 1–${w}. Le risposte si vedono alla fine. Il risultato aggiorna la stima dei tempi.</p></div><button class="btn block" type="button" id="go">Inizia</button>`
+    : `<div class="card"><div class="tag">Weekly quiz</div><h2>10 domande sulla settimana ${w}</h2><p>4 di grammatica, 3 di vocabolario, 2 di ascolto e 1 di parlato. Non vedrai se hai risposto bene fino alla fine.</p></div><button class="btn block" type="button" id="go">Inizia</button>`;
   $('#go').onclick = () => next();
   const next = () => {
     if (i >= qs.length) return reveal();
@@ -1158,21 +2359,21 @@ function blockWeekly() {
     if (R) return showResult();
     const score = ans.filter(a => a.good).length;
     qs.forEach((q, k) => { ruleStat(q.r, ans[k].good); SESSION.stats[ans[k].good ? 'ok' : 'ko']++; if (!ans[k].good) logError(q.r, ans[k].you, q.o ? filled(q, q.o[q.a]) : q.speak, 'weekly quiz'); });
-    const errs = (S('ec-errors') || []).filter(e => e.w === w && e.r !== 'comprehension');
+    const errs = (S('ec-errors') || []).filter(e => (M ? e.w >= 1 && e.w <= w : e.w === w) && e.r !== 'comprehension');
     const cnt = {}; errs.forEach(e => cnt[e.r] = (cnt[e.r] || 0) + (e.r === 'translation' ? 1 / 3 : 1));
     Object.keys(cnt).forEach(k => cnt[k] = Math.max(1, Math.round(cnt[k])));
     const weak = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
-    const quiz = S('ec-quiz') || {}; quiz['w' + w] = { score, at: today(), weak }; S('ec-quiz', quiz);
+    const quiz = S('ec-quiz') || {}; quiz['w' + w] = { score, tot, at: today(), weak, month: M }; S('ec-quiz', quiz);
     S('ec-weak', weak.filter(r => RULES[r]));
-    const p = profile(); if (p) { p.adj = (p.adj || 1) * (score >= 8 ? 0.97 : score < 6 ? 1.05 : 1); S('ec-profile', p); }
+    const p = profile(); if (p) { const rt = score / tot; p.adj = (p.adj || 1) * (rt >= .8 ? (M ? 0.95 : 0.97) : rt < .6 ? (M ? 1.08 : 1.05) : 1); S('ec-profile', p); }
     markBlock(L, 'wq'); const d = S('ec-days') || {}; d[today()] = L.id; S('ec-days', d);
     R = { score, errs, cnt, weak };
     showResult();
   };
   const showResult = () => {
     const { score, errs, cnt, weak } = R;
-    const body = shell('Quiz settimanale ' + w, 'Risultati');
-    body.innerHTML = `<div class="card"><div class="tag">Result</div><div class="big">${score}/10</div><p>${score >= 8 ? 'Ottima settimana: la stima dei tempi si accorcia un po\'.' : score < 6 ? 'Settimana da consolidare: i punti deboli tornano negli esercizi della prossima.' : 'Buon risultato.'}</p></div>
+    const body = shell(title, 'Risultati'), rt = score / tot;
+    body.innerHTML = `<div class="card"><div class="tag">Result</div><div class="big">${score}/${tot}</div><p>${rt >= .8 ? (M ? 'Mese superato alla grande: la stima dei tempi si accorcia.' : 'Ottima settimana: la stima dei tempi si accorcia un po\'.') : rt < .6 ? (M ? 'Mese da consolidare: i punti deboli tornano nel ripasso e la stima si allunga un po\'.' : 'Settimana da consolidare: i punti deboli tornano negli esercizi della prossima.') : 'Buon risultato.'}</p></div>
       <h2>Le risposte</h2><div class="list">${qs.map((q, k) => `<div class="res ${ans[k].good ? 'ok' : 'ko'}"><small class="muted">${k + 1}. ${q.kind}${RULES[q.r] ? ' · ' + esc(RULES[q.r].t) : ''}</small>
         <span>${esc(q.speak ? 'Say: ' + q.speak : q.q)}</span><span class="small">Tu: ${esc(ans[k].you)}</span>${q.o ? `<b>✓ ${esc(q.o[q.a])}</b>` : ''}
         ${!ans[k].good && RULES[q.r] ? `<span class="small">${esc(RULES[q.r].ex)}</span>` : q.expl && !ans[k].good ? `<span class="small">${esc(q.expl)}</span>` : ''}</div>`).join('')}</div>
@@ -1276,7 +2477,7 @@ function viewHome() {
   const L = currentLesson(), todayMin = Math.round(((S('ec-time') || {})[today()] || 0) / 60), p = profile(), due = dueCards().length;
   const doneToday = (S('ec-days') || {})[today()];
   let lessonHTML;
-  if (!L) lessonHTML = `<div class="card"><div class="tag">Settimana 1 completata</div><h2>Le settimane 2–4 arrivano nel prossimo aggiornamento</h2><p class="muted">Intanto ripassa le flashcard e i punti deboli.</p></div>`;
+  if (!L) lessonHTML = `<div class="card"><div class="tag">Primo mese completato</div><h2>Le settimane 5–8 arrivano nel prossimo aggiornamento</h2><p class="muted">Intanto ripassa le flashcard, i punti deboli e fai la conversazione in auto.</p></div>`;
   else if (L.weekly) lessonHTML = `<div class="card"><div class="tag">Settimana ${L.w} · quiz</div><h2>${esc(L.title)}</h2><p class="muted">10 domande su quello che hai studiato. Risposte e punti deboli alla fine.</p><button class="btn block" type="button" id="start">Inizia il quiz</button></div>`;
   else {
     const m = doneMap()[L.id] || {}, bl = lessonBlocks(L), started = bl.some(b => m[b]);
@@ -1288,7 +2489,7 @@ function viewHome() {
     <div class="stack">${doneToday && L && !L.weekly ? '<div class="fb ok">Sessione di oggi fatta. Puoi continuare con la prossima o ripassare.</div>' : ''}
     ${progressCard()}${lessonHTML}
     ${due ? `<div class="card"><div class="row"><div class="grow"><h3>Flashcard da ripassare</h3><p class="small muted">${due} in scadenza oggi</p></div><button class="btn soft sm" type="button" id="rev">Ripassa</button></div></div>` : ''}
-    <div class="card"><div class="row"><div class="grow"><h3>Conversazione in auto</h3><p class="small muted">Lezione di oggi da fare a voce con Gemini su Android Auto.</p></div><button class="btn soft sm" type="button" id="car">Prepara</button></div></div></div>`;
+    <div class="card"><div class="row"><div class="grow"><h3>Conversazione in auto</h3><p class="small muted">${carNeedsUpdate() ? 'Livello cambiato: aggiorna l\'istruzione in Gemini.' : 'Lezione di oggi da fare a voce con Gemini su Android Auto.'}</p></div><button class="btn soft sm" type="button" id="car">Prepara</button></div></div></div>`;
   $('#car').onclick = viewCar;
   const st = $('#start'); if (st) st.onclick = () => openSession(L);
   document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => openSession(L, b.dataset.b));
@@ -1328,11 +2529,7 @@ function viewCards() {
   const rv = $('#rev'); if (rv) rv.onclick = reviewOnly;
   $('#nadd').onclick = () => { const en = $('#nen').value.trim(), it = $('#nit').value.trim(); if (!en || !it) return toast('Scrivi inglese e italiano.'); addCustomCard(en, it, $('#nex').value.trim()); toast('Carta aggiunta.'); viewCards(); };
 }
-const PLAN_NEXT = [
-  { w: 2, t: 'Il passato: raccontare cosa è successo', l: ['Past simple regolare', 'Verbi irregolari', 'Domande con did', 'Past continuous', 'Sequenze e connettivi', 'Ripasso'] },
-  { w: 3, t: 'Present perfect: esperienze e risultati', l: ['ever / never', 'Present perfect vs past simple', 'for / since', 'just / already / yet', 'Present perfect continuous', 'Ripasso e colloquio'] },
-  { w: 4, t: 'Il futuro: piani, appuntamenti, previsioni', l: ['going to', 'Present continuous per appuntamenti', 'will', 'will vs going to', 'Primo condizionale', 'Ripasso del mese'] }
-];
+const weekList = () => [...new Set(LESSONS.map(L => L.w))].sort((a, b) => a - b);
 function viewPath() {
   const e = estimate(), p = profile(), cur = currentLesson(), st = S('ec-stats') || {}, quiz = S('ec-quiz') || {};
   const wk = Math.round(secOnDays(7) / 60);
@@ -1340,8 +2537,9 @@ function viewPath() {
   $('#view').innerHTML = `<div class="top"><h1>Percorso</h1></div><div class="stack">${progressCard()}
     <div class="kv"><div><b>${lvName(e.nowLevel)}</b><small>livello stimato</small></div><div><b>${wk}</b><small>min ultimi 7 giorni</small></div><div><b>${Math.round(e.real * 60)}</b><small>min/settimana reali</small></div></div>
     <div class="card"><h3>Come si calcola</h3><p class="small">Servono circa ${Math.round(e.need)} ore per passare dal tuo punto di partenza a ${p.goal}. Hai pianificato ${p.min} minuti per ${p.days} giorni (${Math.round(e.planned * 60)} min a settimana). ${e.usingReal ? 'Negli ultimi 14 giorni hai studiato in media ' + Math.round(e.real * 60) + ' minuti a settimana: la data usa questo ritmo.' : 'Dopo 4 giorni di studio la data usa il tuo ritmo reale.'} I quiz settimanali correggono la stima: sopra 8/10 si accorcia, sotto 6/10 si allunga.</p></div>
-    <div class="card"><h3>Settimana 1 — Il presente: lavoro e routine</h3><div class="week">${LESSONS.filter(L => L.w === 1).map(L => `<div class="lesson-row ${lessonComplete(L) ? 'done' : cur === L ? 'cur' : ''}"><span class="n">${lessonComplete(L) ? '✓' : L.d}</span><span class="grow">${esc(L.title)}<br><span class="small muted">${L.weekly ? (quiz['w1'] ? 'Risultato ' + quiz['w1'].score + '/10' : 'Domenica') : esc(L.goal)}</span></span></div>`).join('')}</div></div>
-    ${PLAN_NEXT.map(x => `<div class="card"><div class="row"><h3 class="grow">Settimana ${x.w} — ${esc(x.t)}</h3><span class="chip">In arrivo</span></div><p class="small muted">${x.l.join(' · ')}</p></div>`).join('')}
+    ${weekList().map(w => { const Ls = LESSONS.filter(L => L.w === w), done = Ls.filter(lessonComplete).length, open = cur && cur.w === w;
+      return `<details class="card"${open ? ' open' : ''}><summary><span class="row" style="display:inline-flex;width:calc(100% - 20px)"><span class="grow">Settimana ${w} — ${esc(WEEK_TITLES[w] || '')}</span><span class="chip">${done}/${Ls.length}</span></span></summary><div class="week" style="margin-top:8px">${Ls.map(L => `<div class="lesson-row ${lessonComplete(L) ? 'done' : cur === L ? 'cur' : ''}"><span class="n">${lessonComplete(L) ? '✓' : L.d}</span><span class="grow">${esc(L.title)}<br><span class="small muted">${L.weekly ? (quiz['w' + w] ? 'Risultato ' + quiz['w' + w].score + '/' + (quiz['w' + w].tot || 10) : (L.month ? 'Verifica di fine mese' : 'Domenica')) : esc(L.goal)}</span></span></div>`).join('')}</div></details>`; }).join('')}
+    <div class="card"><div class="row"><h3 class="grow">Settimane 5–8 — Secondo mese</h3><span class="chip">In arrivo</span></div><p class="small muted">Si costruiscono sui tuoi punti deboli del primo mese: condizionali, verbi modali, discorso indiretto, inglese per colloqui e riunioni.</p></div>
     <div class="card"><h3>Precisione per argomento</h3>${rules.length ? rules.map(x => `<div class="bar-row"><span>${esc(RULE_NAME(x.r))}</span><div class="progress"><i style="width:${x.pct}%;background:${x.pct < 70 ? 'var(--bad)' : 'var(--ok)'}"></i></div><b>${x.pct}%</b></div>`).join('') : '<p class="small muted">Compare dopo i primi esercizi.</p>'}</div>
     <button class="btn block ghost" type="button" id="edit">Cambia obiettivo o ritmo</button></div>`;
   $('#edit').onclick = () => goalSetup({ level: p.level, startH: p.startH, test: null }, true);
@@ -1412,15 +2610,30 @@ function viewSettings() {
 /* ---------- Conversazione in auto (Gemini Live su Android Auto) ---------- */
 function carLesson() { return currentLesson() && !currentLesson().weekly ? currentLesson() : [...LESSONS].reverse().find(L => !L.weekly && lessonComplete(L)) || LESSONS[0]; }
 function carInstruction() {
-  const lvl = lvName(estimate()?.nowLevel || profile().level);
+  const lvl = carLvl();
   return `Quando dico "English lesson", diventa il mio tutor di inglese mentre guido. Sono italiano, livello ${lvl}, lavoro nella logistica e gioco a calcio. Parla solo in inglese semplice e lento, con frasi brevi e una sola domanda alla volta, senza elenchi. Usa il tema e la grammatica che ti dico. Durante la conversazione non interrompermi per correggermi: ripeti in modo corretto le mie frasi sbagliate e vai avanti. Quando dico "Give me my feedback", dimmi i miei errori principali (massimo 5) così: la mia frase, la frase corretta, la regola in inglese in una riga. Sto guidando: non chiedermi mai di leggere o guardare lo schermo.`;
 }
-function carPhrase(L) { return `English lesson. Topic: ${L.speak.topic.replace(/\.$/, '')}. Grammar: ${RULES[L.speak.target].t.split(':')[0]}.`; }
+function weakFocus(L) {
+  const st = S('ec-stats') || {}, target = L ? L.speak.target : null;
+  const fromQuiz = (S('ec-weak') || []).filter(r => RULES[r]);
+  const fromStats = Object.keys(st).filter(r => RULES[r] && st[r].ok + st[r].ko >= 3 && st[r].ok / (st[r].ok + st[r].ko) < 0.8)
+    .sort((a, b) => st[a].ok / (st[a].ok + st[a].ko) - st[b].ok / (st[b].ok + st[b].ko));
+  const sp = (S('ec-errors') || []).filter(e => e.r === 'speaking').length;
+  return [...new Set([...fromQuiz, ...fromStats])].filter(r => r !== target).slice(0, 2);
+}
+function carPhrase(L) {
+  const w = weakFocus(L).map(r => RULES[r].s);
+  return `English lesson. Topic: ${L.speak.topic.replace(/\.$/, '')}. Grammar: ${RULES[L.speak.target].s}.` + (w.length ? ` Focus on my weak points: ${w.join('; ')}.` : '');
+}
+const carLvl = () => lvName(estimate()?.nowLevel || profile().level);
+const carNeedsUpdate = () => { const c = S('ec-carLvl'); return !!c && c !== carLvl(); };
 async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok || 'Copiato.'); } catch (e) { toast('Copia non riuscita: tieni premuto sul testo e copia.'); } }
 function viewCar() {
   const L = carLesson(), phrase = carPhrase(L), log = S('ec-car') || [];
   const words = (L.cards || []).map(c => c.en).join(', ');
+  const wf = weakFocus(L);
   $('#view').innerHTML = `<div class="top"><button class="btn ghost sm" type="button" id="back">← Oggi</button><span class="chip">Android Auto</span></div><div class="stack">
+    ${carNeedsUpdate() ? `<div class="fb ok" id="carup">Sei passato al livello ${carLvl()}: copia di nuovo l'istruzione e sostituisci quella vecchia nelle Info salvate di Gemini.</div>` : ''}
     <div class="card"><div class="tag">Una volta sola</div><h2>Insegna a Gemini a fare il tutor</h2>
       <p class="small">Apri l'app <b>Gemini</b> → tocca la tua foto profilo → <b>Info salvate</b> (o "Contesto personale") → <b>Aggiungi</b>, e incolla questo testo:</p>
       <div class="res"><span class="small">${esc(carInstruction())}</span></div>
@@ -1432,6 +2645,7 @@ function viewCar() {
         <li>Di' <b>"Let's talk Live"</b>.</li>
         <li>Di' la frase di oggi:</li></ol>
       <div class="res ok"><div class="row">${sayBtn(phrase)}<b class="grow">${esc(phrase)}</b></div></div>
+      ${wf.length ? `<p class="small">Punti deboli inclusi nella frase: <b>${wf.map(r => esc(RULES[r].t)).join(' · ')}</b>. Gemini li farà usare più spesso.</p>` : '<p class="small muted">Quando l\'app individua i tuoi punti deboli, li aggiunge alla frase del giorno.</p>'}
       <p class="small">Prova a usare queste parole: <b>${esc(words)}</b>.</p>
       <ol start="4" class="small" style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Prima di arrivare di' <b>"Give me my feedback"</b>, poi <b>"Stop"</b>.</li></ol>
       <p class="small muted">Ascolta la frase prima di partire, così te la ricordi. Non guardare lo schermo durante la guida.</p></div>
@@ -1443,7 +2657,7 @@ function viewCar() {
     ${log.length ? `<div class="card"><h3>Sessioni in auto</h3><div class="list">${log.slice(-5).reverse().map(x => `<div class="row small"><span class="grow">${fmtDate(x.d)} · ${esc(x.t)}</span><b>${x.min} min · ${x.err} errori</b></div>`).join('')}</div></div>` : ''}</div>`;
   let min = 10;
   $('#back').onclick = () => { TAB = 'home'; render(); };
-  $('#cpi').onclick = () => copyText(carInstruction(), 'Istruzione copiata: incollala in Gemini → Info salvate.');
+  $('#cpi').onclick = () => { S('ec-carLvl', carLvl()); copyText(carInstruction(), 'Istruzione copiata: incollala in Gemini → Info salvate.'); const u = $('#carup'); if (u) u.remove(); };
   document.querySelectorAll('#cmin [data-m]').forEach(b => b.onclick = () => { min = +b.dataset.m; document.querySelectorAll('#cmin [data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   $('#imp').onclick = async () => {
     const txt = $('#fbk').value.trim(), out = $('#impres'); $('#imp').disabled = true;
