@@ -3851,14 +3851,74 @@ function drill(r, back) {
   });
 }
 
+/* ===== Backup automatico su GitHub (repository privato dell'utente) ===== */
+const GHB={
+  cfg(){ try{ return JSON.parse(localStorage.getItem('gh-backup')||'null')||{}; }catch(e){ return {}; } },
+  save(c){ try{ localStorage.setItem('gh-backup',JSON.stringify(c)); }catch(e){} },
+  on(){ const c=this.cfg(); return !!(c.token&&c.repo); },
+  async api(path,opt){ opt=opt||{}; const c=this.cfg();
+    return fetch('https://api.github.com/repos/'+c.repo+'/contents/'+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})})); },
+  err(r,j){ return r.status===401?'Chiave GitHub non valida o scaduta.':r.status===404?'Repository non trovato: controlla il nome e che la chiave abbia accesso a quel repository.':r.status===403?'La chiave non ha il permesso di scrittura (Contents: Read and write).':(j&&j.message)||('Errore GitHub '+r.status); },
+  b64(s){ return btoa(unescape(encodeURIComponent(s))); },
+  async put(path,text,msg){
+    let sha, g;
+    try{ g=await this.api(path); }catch(e){ throw new Error('GitHub non raggiungibile: controlla la connessione.'); }
+    if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error(this.err(g));
+    const r=await this.api(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:this.b64(text),sha})});
+    if(!r.ok){ const j=await r.json().catch(()=>null); throw new Error(this.err(r,j)); }
+    return true; },
+  async latest(dir){
+    let r; try{ r=await this.api(dir); }catch(e){ throw new Error('GitHub non raggiungibile: controlla la connessione.'); }
+    if(!r.ok) throw new Error(r.status===404?'Nessun backup trovato su GitHub (o repository non accessibile).':this.err(r));
+    const list=(await r.json()).filter(f=>f.type==='file'&&/\.json$/.test(f.name)).sort((a,b)=>a.name<b.name?1:-1);
+    if(!list.length) throw new Error('Nessun backup trovato su GitHub.');
+    const f=await this.api(list[0].path,{headers:{'Accept':'application/vnd.github.raw'}});
+    if(!f.ok) throw new Error(this.err(f));
+    return {name:list[0].name,data:JSON.parse(await f.text())}; },
+  today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+};
+
+function ecBackupData() { const data = { app: 'english-coach', v: 1, created: new Date().toISOString(), data: {} };
+  Object.keys(localStorage).filter(k => k.startsWith('ec-') && k !== 'ec-ai').forEach(k => data.data[k] = S(k)); return data; }
+function ecApply(j) { if (!j || j.app !== 'english-coach' || !j.data) throw new Error('Questo file non è un backup di English Coach.'); Object.entries(j.data).forEach(([k, v]) => S(k, v)); }
+async function ghBackupEC(silent) { if (!GHB.on()) return;
+  try { await GHB.put('english-coach/backup_' + GHB.today() + '.json', JSON.stringify(ecBackupData()), 'Backup English Coach ' + GHB.today());
+    try { localStorage.setItem('gh-last-ec', GHB.today()); } catch (e) { } S('ec-lastBackup', Date.now()); if (!silent) toast('Backup salvato su GitHub.');
+    const st = $('#ghst'); if (st) st.textContent = 'Ultimo backup su GitHub: ' + fmtDate(GHB.today()) + '.';
+  } catch (e) { toast('Backup su GitHub non riuscito: ' + e.message); const st = $('#ghst'); if (st) st.textContent = e.message; } }
+function ghFormHTML() { const c = GHB.cfg(); let last = null; try { last = localStorage.getItem('gh-last-ec'); } catch (e) { }
+  return `<p class="small muted">Ogni giorno, alla prima apertura, l'app salva da sola i dati in un tuo repository GitHub <b>privato</b>. La chiave resta solo su questo telefono e vale anche per Matchday.</p>
+    <label class="f">Repository privato<input class="txt" id="ghrepo" value="${esc(c.repo || 'andreamele1004-coder/app-backup')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="f">Chiave GitHub (fine-grained token)<input class="txt" id="ghtok" type="password" value="${esc(c.token || '')}" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="row"><button class="btn sm" type="button" id="ghsave">Salva e fai backup ora</button><button class="btn soft sm" type="button" id="ghrest">Ripristina da GitHub</button></div>
+    <p class="small muted" id="ghst">${!GHB.on() ? 'Non configurato.' : last ? 'Ultimo backup su GitHub: ' + fmtDate(last) + '.' : 'Configurato.'}</p>`; }
+function ghFormBind(afterSave) {
+  const read = () => { const repo = $('#ghrepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), token = $('#ghtok').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { $('#ghst').textContent = 'Scrivi il repository (nome-utente/nome-repo) e incolla la chiave.'; return false; } GHB.save({ repo, token }); return true; };
+  $('#ghsave').onclick = () => { if (!read()) return; if (afterSave) afterSave(); else { $('#ghst').textContent = 'Salvo su GitHub…'; ghBackupEC(false); } };
+  $('#ghrest').onclick = async () => { if (!read()) return; $('#ghst').textContent = 'Cerco l\'ultimo backup su GitHub…';
+    try { const b = await GHB.latest('english-coach'); ecApply(b.data); $('#ghst').textContent = 'Ripristinato ' + b.name + '. Ricarico l\'app…'; setTimeout(() => location.reload(), 1200); }
+    catch (e) { $('#ghst').textContent = e.message; } };
+}
+
 /* ---------- Primo avvio: test di livello e obiettivo ---------- */
 function onboarding() {
   const v = $('#view');
   v.innerHTML = `<div class="stack"><div class="card"><div class="tag">Benvenuto</div><h1>Il tuo corso di inglese da 30 minuti al giorno</h1>
     <p>Grammatica, ascolto e conversazione, con flashcard e quiz. Prima stabiliamo il tuo livello e il tuo obiettivo: l'app calcola quanto tempo ti serve.</p></div>
     <button class="btn block" type="button" id="t1">Fai il test di livello (circa 8 minuti)</button>
-    <button class="btn block ghost" type="button" id="t2">Conosco già il mio livello</button></div>`;
+    <button class="btn block ghost" type="button" id="t2">Conosco già il mio livello</button>
+    <button class="btn block soft" type="button" id="t3">Ho già un backup</button></div>`;
   $('#t1').onclick = placement;
+  $('#t3').onclick = () => {
+    v.innerHTML = `<div class="stack"><div class="card"><div class="tag">Recupera i tuoi progressi</div><h2>Ripristina un backup</h2>${ghFormHTML()}</div>
+      <div class="card"><h3>Oppure da un file</h3><label class="btn soft sm">Scegli il file di backup<input type="file" id="rs0" accept=".json,application/json" hidden></label></div>
+      <button class="btn block ghost" type="button" id="bk0">← Indietro</button></div>`;
+    ghFormBind(() => { $('#ghst').textContent = 'Chiave salvata: ora premi "Ripristina da GitHub".'; });
+    $('#bk0').onclick = onboarding;
+    $('#rs0').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+      rd.onload = () => { try { ecApply(JSON.parse(rd.result)); toast('Dati ripristinati.'); setTimeout(() => location.reload(), 900); } catch (x) { toast('Questo file non è un backup di English Coach.'); } }; rd.readAsText(f); };
+  };
   $('#t2').onclick = () => {
     v.innerHTML = `<div class="card"><h2>Qual è il tuo livello?</h2><div class="seg" id="lv">${['A1', 'A2', 'B1', 'B2'].map(l => `<button type="button" data-l="${l}" aria-pressed="${l === 'A2'}">${l}</button>`).join('')}</div>
       <button class="btn block" type="button" id="ok">Avanti</button></div>`;
@@ -4010,7 +4070,8 @@ function viewSettings() {
     <div class="card"><h3>Voce</h3><select class="txt" id="voice">${VOICES.map(v => `<option value="${esc(v.name)}"${vc.voice === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option>Voce predefinita</option>'}</select>
       <label class="f">Velocità<input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="${vc.rate || 0.9}"></label><button class="btn soft sm" type="button" id="tv">Prova voce</button></div>
     <div class="card"><h3>Backup dei dati</h3><p class="small muted">${last ? 'Ultimo backup: ' + fmtDate(iso(new Date(last))) + '.' : 'Nessun backup ancora.'} I dati restano solo su questo telefono: se cancelli i dati dei siti in Chrome si perdono.</p>
-      <div class="row"><button class="btn sm" type="button" id="bk">Salva backup</button><label class="btn soft sm">Ripristina<input type="file" id="rs" accept=".json,application/json" hidden></label></div></div>
+      <div class="row"><button class="btn sm" type="button" id="bk">Salva backup</button><label class="btn soft sm">Ripristina<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
+      <details><summary>Backup automatico su GitHub</summary><div class="stack" style="margin-top:10px">${ghFormHTML()}</div></details></div>
     <div class="card"><h3>Livello e obiettivo</h3><div class="row"><button class="btn soft sm" type="button" id="goal">Cambia obiettivo o ritmo</button><button class="btn ghost sm" type="button" id="retest">Rifai il test</button></div></div></div>`;
   $('#lm').onclick = async () => {
     const k = $('#key').value.replace(/\s+/g, ''); if (!k) return toast('Incolla prima la chiave.');
@@ -4044,16 +4105,16 @@ function viewSettings() {
   const saveV = () => S('ec-voice', { voice: $('#voice').value, rate: +$('#rate').value });
   $('#voice').onchange = saveV; $('#rate').onchange = saveV;
   $('#tv').onclick = () => { saveV(); speak('Hi Andrea! This is your English coach. Are you ready for today\'s lesson?'); };
+  ghFormBind();
   $('#bk').onclick = () => {
-    const data = { app: 'english-coach', v: 1, created: new Date().toISOString(), data: {} };
-    Object.keys(localStorage).filter(k => k.startsWith('ec-') && k !== 'ec-ai').forEach(k => data.data[k] = S(k));
+    const data = ecBackupData();
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
     a.download = 'english-coach-backup_' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
     S('ec-lastBackup', Date.now()); toast('Backup salvato nei Download.'); viewSettings();
   };
   $('#rs').onchange = e => {
     const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-    rd.onload = () => { try { const j = JSON.parse(rd.result); if (j.app !== 'english-coach') throw 0; Object.entries(j.data).forEach(([k, v]) => S(k, v)); toast('Dati ripristinati.'); setTimeout(() => location.reload(), 900); } catch (x) { toast('Questo file non è un backup di English Coach.'); } };
+    rd.onload = () => { try { ecApply(JSON.parse(rd.result)); toast('Dati ripristinati.'); setTimeout(() => location.reload(), 900); } catch (x) { toast('Questo file non è un backup di English Coach.'); } };
     rd.readAsText(f);
   };
   $('#goal').onclick = () => { const p = profile(); goalSetup({ level: p.level, startH: p.startH, test: null }, true); };
@@ -4139,6 +4200,7 @@ $('#tabs').innerHTML = `<div class="in">${[['home', 'Oggi'], ['cards', 'Flashcar
 document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushTime(); });
 render();
+setTimeout(() => { let last = null; try { last = localStorage.getItem('gh-last-ec'); } catch (e) { } if (profile() && GHB.on() && last !== GHB.today()) ghBackupEC(true); }, 4000);
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 
